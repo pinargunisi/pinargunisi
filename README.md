@@ -44,3 +44,4 @@ Fotoğraflar `assets/img/foto/` içinde WebP olarak durur (`<ad>-640.webp`, `<ad
 
 ## Mahalle kaynakları
 Kepez listesi işletme tarafından verilmiştir. Aksu (35), Döşemealtı (32), Konyaaltı (39) ve Muratpaşa (55) mahalleleri T.C. İçişleri Bakanlığı Mülki İdare Bölümleri envanterine dayanan listelerle karşılaştırılmıştır (Döşemealtı'ndaki AOSB 1-2-3. Kısım sanayi bölgeleri listeye alınmamıştır). Yayından önce bir kez kontrol edilmesi önerilir.
+
