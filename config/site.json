@@ -31,7 +31,8 @@
     }
   },
   "analytics": {
-    "_aciklama": "Istege bagli. Google Search Console dogrulama kodunu buraya yazin (yalnizca content degeri). Bos birakilirsa eklenmez.",
+    "_aciklama": "gtm_id: Google Tag Manager kapsayici kimligi (GTM-XXXXXXX). Bos ise hicbir takip kodu yuklenmez. google_site_verification: istege bagli HTML dogrulama kodu.",
+    "gtm_id": "",
     "google_site_verification": ""
   },
   "districts": [

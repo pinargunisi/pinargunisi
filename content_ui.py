@@ -7,6 +7,8 @@ LOCALES = {"tr": "tr_TR", "en": "en_US", "ru": "ru_RU", "de": "de_DE"}
 
 UI = {
 "tr": {
+  "consent_text": "Reklamlarımızın kaç kişiye ulaştığını ölçmek için Google'ın çerezlerini (Google Ads, Google Analytics, Tag Manager) yalnızca onay verirseniz kullanırız. Onay vermezseniz site aynı şekilde çalışır.",
+  "consent_accept": "Kabul et", "consent_reject": "Reddet", "consent_settings": "Çerez ayarları",
   "since": "1987'den beri Antalya'da hizmet",
   "call": "Bizi Ara", "call_short": "Ara", "whatsapp": "WhatsApp",
   "wa_request": "WhatsApp Servis Talebi", "wa_request_short": "Servis Talebi",
@@ -55,6 +57,8 @@ UI = {
   "product_lead": "Ürün hakkında bilgi ve fiyat teklifi için WhatsApp'tan yazın.",
 },
 "en": {
+  "consent_text": "We use Google cookies (Google Ads, Google Analytics, Tag Manager) to measure how our ads perform only if you agree. If you decline, the site works just the same.",
+  "consent_accept": "Accept", "consent_reject": "Decline", "consent_settings": "Cookie settings",
   "since": "Serving Antalya since 1987",
   "call": "Call Us", "call_short": "Call", "whatsapp": "WhatsApp",
   "wa_request": "WhatsApp Service Request", "wa_request_short": "Service Request",
@@ -103,6 +107,8 @@ UI = {
   "product_lead": "Write to us on WhatsApp for product information and a quote.",
 },
 "ru": {
+  "consent_text": "Мы используем cookie Google (Google Ads, Google Analytics, Tag Manager) для оценки эффективности рекламы только с вашего согласия. Если вы откажетесь, сайт будет работать так же.",
+  "consent_accept": "Принять", "consent_reject": "Отклонить", "consent_settings": "Настройки cookie",
   "since": "Работаем в Анталии с 1987 года",
   "call": "Позвонить", "call_short": "Звонок", "whatsapp": "WhatsApp",
   "wa_request": "Заявка в WhatsApp", "wa_request_short": "Заявка",
@@ -151,6 +157,8 @@ UI = {
   "product_lead": "Напишите в WhatsApp, чтобы получить информацию и цену.",
 },
 "de": {
+  "consent_text": "Wir verwenden Google-Cookies (Google Ads, Google Analytics, Tag Manager) zur Messung unserer Werbung nur mit Ihrer Einwilligung. Ohne Einwilligung funktioniert die Website genauso.",
+  "consent_accept": "Akzeptieren", "consent_reject": "Ablehnen", "consent_settings": "Cookie-Einstellungen",
   "since": "Seit 1987 in Antalya für Sie da",
   "call": "Anrufen", "call_short": "Anruf", "whatsapp": "WhatsApp",
   "wa_request": "Serviceanfrage per WhatsApp", "wa_request_short": "Anfrage",

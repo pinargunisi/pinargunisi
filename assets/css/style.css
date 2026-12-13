@@ -345,3 +345,9 @@ address .ic{color:var(--sun);margin-top:4px}
  .nav-cta{display:none}
 }
 @media (max-width:1180px){.hdr-phone{display:none}}
+
+.ck-btns{display:flex;gap:8px;flex:none}
+.cookie-consent{flex-wrap:wrap}
+.cookie .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.link-btn{background:none;border:0;padding:0;font:inherit;color:#e7eef8;cursor:pointer;text-decoration:underline}
+.link-btn:hover{color:var(--sun)}

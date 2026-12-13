@@ -9,7 +9,7 @@ import json, os, re, shutil, html, datetime, urllib.parse
 from content_ui import LANGS, LANG_NAMES, LOCALES, UI, CATEGORIES, SERVICE_TYPES, SYSTEM_TYPES
 from content_services import SERVICES
 from content_pages import (PRODUCTS, PRODUCTS_PAGE, HOME, GALLERY, ABOUT, SERVICES_HUB, FAQ, FAQ_PAGE,
-                           CONTACT, REQUEST_PAGE, REGIONS, LEGAL, UPDATED, LEGAL_UPDATED_LABEL)
+                           CONTACT, REQUEST_PAGE, REGIONS, LEGAL, UPDATED, LEGAL_UPDATED_LABEL, LEGAL_TRACKING)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
@@ -20,6 +20,8 @@ BASE = urllib.parse.urlparse(SITE).path.rstrip("/")  # alt klasör (github.io/<r
 YEAR = datetime.date.today().year
 ASSET_V = datetime.datetime.now().strftime("%Y%m%d%H%M")
 E = html.escape
+GTM = (CFG.get("analytics", {}).get("gtm_id") or "").strip()
+if GTM and not re.fullmatch(r"GTM-[A-Z0-9]{4,12}", GTM): raise SystemExit("gtm_id hatalı: " + GTM)
 
 TR_MAP = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "İ": "i", "ö": "o", "ş": "s", "ü": "u",
                         "Ç": "c", "Ğ": "g", "Ö": "o", "Ş": "s", "Ü": "u", "â": "a", "î": "i", "û": "u"})
@@ -257,6 +259,7 @@ def footer(lang, cur):
     reg += f'<li><a href="{rel(cur, lp(lang, "regions"))}">{E(u["all_regions"])}</a></li>'
     corp = "".join(f'<li><a href="{rel(cur, lp(lang, k))}">{E(u["nav"][n])}</a></li>' for k, n in [("about", "about"), ("services", "services"), ("products", "products"), ("faq", "faq"), ("contact", "contact")])
     legal = "".join(f'<a href="{rel(cur, lp(lang, k))}">{E(u[k])}</a>' for k in ["privacy", "kvkk", "cookies"])
+    if GTM: legal += f'<button type="button" class="link-btn cookie-settings">{E(u["consent_settings"])}</button>'
     return f'''<footer class="site-footer"><div class="wrap">
  <div class="f-grid">
   <div class="f-col f-about">
@@ -293,7 +296,16 @@ def floating(lang, cur, page):
  <a href="{wa_link(text)}" target="_blank" rel="noopener" class="mb-wa">{icon("wa")} {E(u["whatsapp"])}</a>
  <a href="{req}" class="mb-req">{icon("wrench")} {E(u["wa_request_short"])}</a>
 </div>
-<div class="cookie" role="region" aria-label="Cookies" hidden><p>{E(u["cookie_text"])} <a href="{rel(cur, lp(lang, "cookies"))}">{E(u["cookie_link"])}</a>.</p><button type="button" class="btn btn-sm">{E(u["cookie_ok"])}</button></div>'''
+{cookie_banner(lang, cur)}'''
+
+def cookie_banner(lang, cur):
+    u = UI[lang]; link = f'<a href="{rel(cur, lp(lang, "cookies"))}">{E(u["cookie_link"])}</a>'
+    if GTM:
+        return (f'<div class="cookie cookie-consent" role="dialog" aria-label="{E(u["consent_settings"])}" hidden><p>{E(u["consent_text"])} {link}.</p>'
+                f'<div class="ck-btns"><button type="button" class="btn btn-sm btn-ghost" data-consent="denied">{E(u["consent_reject"])}</button>'
+                f'<button type="button" class="btn btn-sm" data-consent="granted">{E(u["consent_accept"])}</button></div></div>')
+    return (f'<div class="cookie" role="region" aria-label="Cookies" hidden><p>{E(u["cookie_text"])} {link}.</p>'
+            f'<button type="button" class="btn btn-sm" data-consent="ok">{E(u["cookie_ok"])}</button></div>')
 
 def breadcrumbs_html(lang, cur, crumbs):
     if not crumbs: return ""
@@ -302,6 +314,23 @@ def breadcrumbs_html(lang, cur, crumbs):
         if i == len(crumbs) - 1: items.append(f'<li aria-current="page">{E(name)}</li>')
         else: items.append(f'<li><a href="{rel(cur, path)}">{E(name)}</a></li>')
     return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
+
+def gtm_head():
+    if not GTM: return ""
+    return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',"
+            "functionality_storage:'granted',security_storage:'granted',wait_for_update:500});"
+            "gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);"
+            "try{if(localStorage.getItem('pi_consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}"
+            "</script>\n"
+            "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],"
+            "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+            f"}})(window,document,'script','dataLayer','{GTM}');</script>\n")
+
+def gtm_body():
+    if not GTM: return ""
+    return (f'\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" '
+            'style="display:none;visibility:hidden" title="GTM"></iframe></noscript>')
 
 def render(page):
     lang, cur = page["lang"], page["path"]
@@ -360,9 +389,9 @@ def render(page):
 <link rel="icon" href="{rel(cur, "favicon.ico")}" sizes="32x32">
 <link rel="apple-touch-icon" href="{rel(cur, "assets/img/apple-touch-icon.png")}">
 <link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{css}">{ld}
+{gtm_head()}<link rel="stylesheet" href="{css}">{ld}
 </head>
-<body class="pg-{page["key"].replace(":", "-")}">
+<body class="pg-{page["key"].replace(":", "-")}">{gtm_body()}
 {header(lang, cur, page)}
 <main id="main">
 {page.get("hero") or ""}
@@ -633,6 +662,7 @@ def build_pages():
         # ---- YASAL ----
         for k in ["privacy", "kvkk", "cookies"]:
             title, secs = LEGAL[k][lang]; cur = lp(lang, k)
+            if GTM and k in ("cookies", "privacy"): secs = list(secs) + [LEGAL_TRACKING[lang]]
             body = section('<div class="prose legal">' + "".join(f"<h2>{E(h)}</h2><p>{E(p)}</p>" for h, p in secs)
                            + f'<p class="muted small">{E(LEGAL_UPDATED_LABEL[lang])}: {UPDATED}</p></div>')
             add_page(lang=lang, path=cur, key=k, group=k, title=f"{title} | Pınar Isı", meta=f"{title} – {B['legal_name']}, Kepez / Antalya.",

@@ -21,18 +21,47 @@
     });
   }
 
-  /* ---- Çerez bilgilendirme ---- */
+  /* ---- Çerez onayı (Google Consent Mode v2) ---- */
+  function track(ev, data) {
+    window.dataLayer = window.dataLayer || [];
+    var o = { event: ev }; for (var k in data) o[k] = data[k];
+    window.dataLayer.push(o);
+  }
+  function setConsent(v) {
+    try { localStorage.setItem("pi_consent", v); } catch (e) {}
+    if (typeof window.gtag === "function" && (v === "granted" || v === "denied")) {
+      window.gtag("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      track("consent_update", { consent_state: v });
+    }
+  }
   var ck = document.querySelector(".cookie");
   if (ck) {
-    var seen = false;
-    try { seen = localStorage.getItem("pi_cookie_ok") === "1"; } catch (e) {}
-    if (!seen) ck.hidden = false;
-    var b = ck.querySelector("button");
-    if (b) b.addEventListener("click", function () {
-      try { localStorage.setItem("pi_cookie_ok", "1"); } catch (e) {}
-      ck.hidden = true;
+    var stored = null;
+    try { stored = localStorage.getItem("pi_consent") || (localStorage.getItem("pi_cookie_ok") ? "ok" : null); } catch (e) {}
+    var needs = ck.classList.contains("cookie-consent") ? !(stored === "granted" || stored === "denied") : !stored;
+    if (needs) ck.hidden = false;
+    ck.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]"); if (!b) return;
+      setConsent(b.getAttribute("data-consent")); ck.hidden = true;
+    });
+    document.querySelectorAll(".cookie-settings").forEach(function (b) {
+      b.addEventListener("click", function () { ck.hidden = false; var f = ck.querySelector("button"); if (f) f.focus(); });
     });
   }
+
+  /* ---- Tıklama ölçümü (yalnızca dataLayer; kişisel veri gönderilmez) ---- */
+  function where(el) {
+    var map = [[".topbar", "topbar"], [".site-header", "header"], [".hero", "hero"], [".mobile-bar", "mobile_bar"], [".wa-float", "floating_button"],
+               [".cta-band", "service_cta"], [".contact-cards", "contact_cards"], [".form-wrap", "form"], [".site-footer", "footer"], ["main", "content"]];
+    for (var i = 0; i < map.length; i++) if (el.closest(map[i][0])) return map[i][1];
+    return "other";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href");
+    if (h.indexOf("tel:") === 0) track("phone_click", { link_location: where(a), page_language: document.documentElement.lang });
+    else if (h.indexOf("wa.me/") > -1 && !a.closest(".form-ok")) track("whatsapp_click", { link_location: where(a), page_language: document.documentElement.lang });
+  });
 
   /* ---- YouTube (tıklayınca yükle) ---- */
   document.querySelectorAll(".yt").forEach(function (box) {
@@ -100,6 +129,8 @@
       var url = "https://wa.me/" + I.wa + "?text=" + encodeURIComponent(buildMsg());
       var ok = form.querySelector(".form-ok");
       ok.querySelector("a").href = url; ok.hidden = false;
+      track("whatsapp_form_submit", { request_category: el("category").value, service_type: el("service").value,
+        system_type: el("system").value, district: dSel.value === "__other" ? "outside" : dSel.value, page_language: document.documentElement.lang });
       var w = window.open(url, "_blank");
       if (!w) { location.href = url; }
     });
