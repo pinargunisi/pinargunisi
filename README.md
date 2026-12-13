@@ -13,9 +13,8 @@ Antalya Günısı – Pınar Güneş Enerjili Sıcak Su Sistemleri için 4 dilli
 | `assets/` | CSS, JavaScript, yazı tipi, logo ve fotoğraflar (WebP). |
 | `build.py` | Siteyi `docs/` içine üretir. Sadece Python 3 gerekir. |
 
-## Şu anki adres
-Site şimdilik **https://pinargunisi.github.io/pinargunisi/** adresinde yayınlanır (`config/site.json` → `site_url`).
-Alan adı bağlanınca: `site_url` değerini `https://pinargunisi.com` yapın, `python3 build.py` çalıştırın; `docs/CNAME` otomatik oluşur.
+## Adres
+Site **https://pinargunisi.com/** adresinde yayındadır (`config/site.json` → `site_url`, `docs/CNAME`).
 
 ## GitHub Pages'te yayınlama (ilk kurulum)
 1. GitHub'da yeni bir depo açın (örn. `pinargunisi`), bu klasördeki **tüm dosyaları** yükleyin.
