@@ -16,6 +16,7 @@ OUT = os.path.join(ROOT, "docs")
 CFG = json.load(open(os.path.join(ROOT, "config", "site.json"), encoding="utf-8"))
 B = CFG["business"]
 SITE = CFG["site_url"].rstrip("/")
+BASE = urllib.parse.urlparse(SITE).path.rstrip("/")  # alt klasör (github.io/<repo>) için önek
 YEAR = datetime.date.today().year
 ASSET_V = datetime.datetime.now().strftime("%Y%m%d%H%M")
 E = html.escape
@@ -693,11 +694,11 @@ def build():
 {"".join(f'<link rel="alternate" hreflang="{L}" href="{absu(L + "/")}">' for L in LANGS)}
 </head><body><p><a href="tr/">Antalya Günısı – Pınar Isı</a></p></body></html>''')
     # 404 (GitHub Pages kökteki 404.html'i kullanır; bağlantılar köke göre mutlak)
-    blocks = "".join(f'<section lang="{L}"><h2>{E(UI[L]["notfound_title"])}</h2><p>{E(UI[L]["notfound_text"])}</p><p><a class="btn" href="/{L}/">{E(UI[L]["notfound_home"])}</a></p></section>' for L in LANGS)
+    blocks = "".join(f'<section lang="{L}"><h2>{E(UI[L]["notfound_title"])}</h2><p>{E(UI[L]["notfound_text"])}</p><p><a class="btn" href="{BASE}/{L}/">{E(UI[L]["notfound_home"])}</a></p></section>' for L in LANGS)
     write("404.html", f'''<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 – Sayfa bulunamadı | Pınar Isı</title><meta name="robots" content="noindex">
-<link rel="icon" href="/assets/img/favicon.svg"><link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}"></head>
-<body class="nf"><main class="wrap nf-in"><a class="brand" href="/tr/"><img src="/assets/img/logo.svg" alt="" width="56" height="56"><span class="brand-txt"><strong>ANTALYA GÜNISI</strong><small>Pınar Isı</small></span></a>
+<link rel="icon" href="{BASE}/assets/img/favicon.svg"><link rel="stylesheet" href="{BASE}/assets/css/style.css?v={ASSET_V}"></head>
+<body class="nf"><main class="wrap nf-in"><a class="brand" href="{BASE}/tr/"><img src="{BASE}/assets/img/logo.svg" alt="" width="56" height="56"><span class="brand-txt"><strong>ANTALYA GÜNISI</strong><small>Pınar Isı</small></span></a>
 <p class="nf-code">404</p><div class="nf-grid">{blocks}</div>
 <p class="nf-contact"><a class="btn btn-wa" href="{wa_link(UI["tr"]["wa_default"])}">WhatsApp {B["whatsapp_display"]}</a> <a class="btn btn-ghost" href="tel:{B["phone_tel"]}">{B["phone_display"]}</a></p></main></body></html>''')
     # sitemap
@@ -713,7 +714,9 @@ def build():
         urls.append(f"<url>\n  <loc>{absu(p['path'])}</loc>\n  <lastmod>{today}</lastmod>\n  <priority>{pr}</priority>{alts}\n</url>")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    write("CNAME", urllib.parse.urlparse(SITE).netloc + "\n")
+    host = urllib.parse.urlparse(SITE).netloc
+    if not host.endswith("github.io"):   # yalnızca özel alan adında CNAME yaz
+        write("CNAME", host + "\n")
     write(".nojekyll", "")
     # favicon.ico
     ico = os.path.join(ROOT, "assets", "img", "favicon.ico")

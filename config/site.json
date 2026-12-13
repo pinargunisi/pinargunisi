@@ -1,6 +1,6 @@
 {
   "_aciklama": "MERKEZI YAPILANDIRMA DOSYASI. Telefon, adres, WhatsApp, sosyal medya ve hizmet bolgeleri yalnizca buradan degistirilir. Degisiklikten sonra site otomatik yeniden olusturulur (GitHub Actions).",
-  "site_url": "https://pinargunisi.com",
+  "site_url": "https://pinargunisi.github.io/pinargunisi",
   "business": {
     "legal_name": "Pınar Isı Güneş Enerji Sistemleri",
     "brand": "Antalya Günısı",
@@ -308,5 +308,6 @@
     "UbSm7MtvNl0",
     "5PaADJtEk1k"
   ],
-  "_youtube_aciklama": "YouTube Shorts video kimlikleri (linkteki /shorts/ sonrasi kisim). Yeni video eklemek icin listeye ekleyin."
+  "_youtube_aciklama": "YouTube Shorts video kimlikleri (linkteki /shorts/ sonrasi kisim). Yeni video eklemek icin listeye ekleyin.",
+  "_site_url_aciklama": "Alan adi baglaninca bunu https://pinargunisi.com yapin ve build.py calistirin (CNAME dosyasi otomatik olusur)."
 }
