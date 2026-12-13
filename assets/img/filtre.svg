@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Su arıtma yedek filtreleri (temsili çizim)">
+<defs><linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e3f4fa"/><stop offset="1" stop-color="#b6dfee"/></linearGradient></defs>
+<rect width="640" height="480" fill="#eef7fb"/><rect x="60" y="380" width="520" height="18" rx="6" fill="#0b2545" opacity=".1"/>
+<g stroke="#8cc9dc" stroke-width="3">
+<rect x="100" y="140" width="80" height="240" rx="30" fill="url(#f)"/><rect x="210" y="140" width="80" height="240" rx="30" fill="url(#f)"/>
+<rect x="320" y="140" width="80" height="240" rx="30" fill="url(#f)"/><rect x="430" y="110" width="110" height="270" rx="48" fill="url(#f)"/></g>
+<g fill="#0a7ea4"><rect x="118" y="120" width="44" height="26" rx="6"/><rect x="228" y="120" width="44" height="26" rx="6"/><rect x="338" y="120" width="44" height="26" rx="6"/><rect x="463" y="90" width="44" height="26" rx="6"/></g>
+<g fill="#0b2545" opacity=".75"><rect x="100" y="240" width="80" height="34"/><rect x="210" y="240" width="80" height="34"/><rect x="320" y="240" width="80" height="34"/><rect x="430" y="240" width="110" height="34"/></g>
+<g fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="18" text-anchor="middle"><text x="140" y="263">1</text><text x="250" y="263">2</text><text x="360" y="263">3</text><text x="485" y="263">4</text></g>
+</svg>

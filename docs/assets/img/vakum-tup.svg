@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Vakum tüplü güneş enerjisi sistemi (temsili çizim)">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#fff7e0"/></linearGradient>
+<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#1b2f4d"/><stop offset=".45" stop-color="#5a7aa6"/><stop offset="1" stop-color="#1b2f4d"/></linearGradient>
+<linearGradient id="tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd6de"/><stop offset="1" stop-color="#9aa6b3"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#s)"/><circle cx="540" cy="80" r="44" fill="#ffc300"/>
+<path d="M0 400h640v80H0z" fill="#d9480f" opacity=".85"/><path d="M0 400h640" stroke="#b83a08" stroke-width="6"/>
+<rect x="110" y="120" width="400" height="70" rx="35" fill="url(#tk)" stroke="#7b8794" stroke-width="3"/>
+<circle cx="110" cy="155" r="35" fill="#d9480f"/><circle cx="510" cy="155" r="35" fill="#d9480f"/>
+<g transform="skewX(-28) translate(210 0)">
+<g fill="url(#t)" stroke="#0b2545" stroke-width="2">
+<rect x="0" y="190" width="22" height="200" rx="11"/><rect x="36" y="190" width="22" height="200" rx="11"/><rect x="72" y="190" width="22" height="200" rx="11"/>
+<rect x="108" y="190" width="22" height="200" rx="11"/><rect x="144" y="190" width="22" height="200" rx="11"/><rect x="180" y="190" width="22" height="200" rx="11"/>
+<rect x="216" y="190" width="22" height="200" rx="11"/><rect x="252" y="190" width="22" height="200" rx="11"/><rect x="288" y="190" width="22" height="200" rx="11"/>
+<rect x="324" y="190" width="22" height="200" rx="11"/></g></g>
+<path d="M120 400l-6-210M500 400l20-210" stroke="#0b2545" stroke-width="6"/>
+</svg>
