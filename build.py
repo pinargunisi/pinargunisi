@@ -462,9 +462,14 @@ def videos_html(lang):
 <span class="yt-play">{icon("play")}</span></button></div>''' for i, v in enumerate(vids))
     return f'<div class="yt-grid">{items}</div>'
 
+MAP_TITLE = {"tr": "Pınar Isı konumu – Google Haritalar", "en": "Pınar Isı location – Google Maps",
+             "ru": "Pınar Isı на карте – Google Карты", "de": "Pınar Isı Standort – Google Maps"}
+
 def map_block(lang):
     u = UI[lang]
-    return f'''<div class="map-box">{B["maps_iframe"]}</div>
+    # Harita kodu aynen kullanılır; yalnızca ekran okuyucular için title eklenir.
+    frame = re.sub(r"<iframe\b", f'<iframe title="{E(MAP_TITLE[lang])}"', B["maps_iframe"], count=1)
+    return f'''<div class="map-box">{frame}</div>
 <div class="map-links"><a class="btn btn-navy" href="{B["maps_directions_url"]}" target="_blank" rel="noopener">{icon("pin")} {E(u["directions"])}</a>
 <a class="btn btn-ghost" href="{B["maps_listing_url"]}" target="_blank" rel="noopener">{E(u["open_maps"])}</a></div>'''
 
