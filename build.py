@@ -528,7 +528,7 @@ def build_pages():
 <div class="why-pic">{picture(cur, "gunisi-montaj-ekibi-cati", H["why_h"], sizes="(max-width:900px) 100vw, 520px")}</div></div>''', "sec-alt")
             + section(f'''<div class="water-band"><div class="water-txt"><span class="tag">{icon("drop")} {E(u["nav"]["water"])}</span><h2>{E(H["water_h"])}</h2><p>{E(H["water_lead"])}</p><ul class="ticks">{water_pts}</ul>
 <a class="btn btn-water" href="{rel(cur, lp(lang, "svc:water"))}">{E(u["read_more"])} {icon("arrow")}</a></div>
-<div class="water-pic"><img src="{rel(cur, "assets/img/su-aritma.svg")}" alt="{E(H["water_h"])}" width="640" height="480" loading="lazy"></div></div>''', "sec-water")
+<div class="water-pic">{picture(cur, "su-aritma-tezgah-alti-cihaz", H["water_h"] + " – Pınar Isı montajı")}</div></div>''', "sec-water")
             + section(f'<div class="sec-h"><h2>{E(H["gallery_h"])}</h2><p>{E(H["gallery_lead"])}</p></div>{gallery_html(lang, cur)}')
             + section(f'<div class="sec-h"><h2>{E(H["videos_h"])}</h2><p>{E(H["videos_lead"])}</p></div>{videos_html(lang)}', "sec-alt")
             + section(f'<div class="sec-h"><h2>{E(H["regions_h"])}</h2><p>{E(H["regions_lead"])}</p></div>{regions_preview}<p><a class="link-arrow" href="{rel(cur, lp(lang, "regions"))}">{E(u["all_regions"])} {icon("arrow")}</a></p>')

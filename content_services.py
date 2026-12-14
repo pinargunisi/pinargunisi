@@ -284,7 +284,7 @@ SERVICES = [
  },
 },
 {
- "key": "water", "slug": "su-aritma-sistemleri", "img": "svg:su-aritma", "icon": "drop",
+ "key": "water", "slug": "su-aritma-sistemleri", "img": "su-aritma-cihazi-montaji", "icon": "drop",
  "preset": {"category": "water_device", "service": "water", "system": "water_device"},
  "related": ["maintenance", "plumbing", "systems"],
  "tr": {
