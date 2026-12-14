@@ -19,7 +19,7 @@ PRODUCTS = [
   "en": ("Polyurethane-Insulated Solar System", "A polyurethane-insulated tank helps keep the heated water warm for longer – suitable for homes that need hot water in the evening and morning."),
   "ru": ("Система с полиуретановой изоляцией", "Бак с полиуретановой изоляцией дольше сохраняет воду тёплой — удобно, если горячая вода нужна вечером и утром."),
   "de": ("Solarsystem mit PU-Isolierung", "Ein polyurethanisolierter Speicher hält das erwärmte Wasser länger warm – ideal für Haushalte, die abends und morgens Warmwasser brauchen.")},
- {"key": "vacuum", "slug": "vakum-tuplu-gunes-enerjisi", "img": "svg:vakum-tup", "system": "vacuum", "service": "sale",
+ {"key": "vacuum", "slug": "vakum-tuplu-gunes-enerjisi", "img": "vakum-tuplu-gunisi-montaji", "system": "vacuum", "service": "sale",
   "tr": ("Vakum Tüplü Güneş Enerjisi Sistemi", "Düz kollektör yerine vakumlu cam tüplerin kullanıldığı sistemler. Kurulum yeri, çatı yapısı ve kullanım şekline göre alternatif olarak değerlendirilebilir."),
   "en": ("Evacuated-Tube Solar System", "Uses evacuated glass tubes instead of flat collectors. An alternative to consider depending on location, roof structure and usage."),
   "ru": ("Вакуумная трубчатая система", "Вместо плоских коллекторов используются вакуумные стеклянные трубки. Альтернатива в зависимости от места, крыши и способа использования."),
@@ -123,6 +123,10 @@ HOME = {
 }
 
 GALLERY = [
+ ("dosemealti-cati-gunisi", {"tr": "Döşemealtı'nda çatıya kurulan üç kollektörlü Pınar Isı günısı", "en": "Three-collector Pınar Isı solar water heater on a roof in Döşemealtı", "ru": "Система Pınar Isı с тремя коллекторами на крыше в Дёшемеалты", "de": "Pınar-Isı-Anlage mit drei Kollektoren auf einem Dach in Döşemealtı"}),
+ ("antalya-manzarali-cati-gunisi", {"tr": "Antalya manzaralı kiremit çatıda çift depolu günısı montajı", "en": "Double-tank solar water heater on a tiled roof overlooking Antalya", "ru": "Система с двумя баками на черепичной крыше с видом на Анталию", "de": "Anlage mit zwei Speichern auf einem Ziegeldach mit Blick über Antalya"}),
+ ("vakum-tuplu-gunisi-montaji", {"tr": "Pınar Isı vakum tüplü güneş enerjisi sistemi montajı", "en": "Installation of a Pınar Isı evacuated-tube solar system", "ru": "Монтаж вакуумно-трубчатой системы Pınar Isı", "de": "Montage einer Pınar-Isı-Vakuumröhrenanlage"}),
+ ("gunisi-depo-bakimi", {"tr": "Pınar Isı ekibi günısı deposunda bakım yaparken", "en": "Pınar Isı technician servicing a solar water tank", "ru": "Мастер Pınar Isı обслуживает бак солнечной системы", "de": "Pınar-Isı-Techniker bei der Wartung eines Solarspeichers"}),
  ("cami-yaninda-cati-gunes-enerjisi", {"tr": "Antalya'da cami yanındaki bir çatıda toplu günısı montajı", "en": "Collective solar installation on a roof next to a mosque in Antalya", "ru": "Групповой монтаж на крыше рядом с мечетью в Анталии", "de": "Sammelanlage auf einem Dach neben einer Moschee in Antalya"}),
  ("toplu-konut-gunisi-montaji", {"tr": "Yeni bir konut projesinin çatısında toplu güneş enerjisi sistemleri", "en": "Solar systems on the roof of a new housing project", "ru": "Солнечные системы на крыше нового жилого комплекса", "de": "Solaranlagen auf dem Dach eines Neubauprojekts"}),
  ("gunisi-montaj-ekibi-cati", {"tr": "Pınar Isı ekibi apartman çatısında montaj yaparken", "en": "The Pınar Isı team installing on an apartment roof", "ru": "Команда Pınar Isı за монтажом на крыше дома", "de": "Das Pınar-Isı-Team bei der Montage auf einem Wohnhausdach"}),

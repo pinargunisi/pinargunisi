@@ -174,7 +174,7 @@ SERVICES = [
  },
 },
 {
- "key": "maintenance", "slug": "gunisi-bakim-onarim", "img": "gunisi-montaj-ekibi-cati", "icon": "wrench",
+ "key": "maintenance", "slug": "gunisi-bakim-onarim", "img": "gunisi-depo-bakimi", "icon": "wrench",
  "preset": {"category": "fault", "service": "repair", "system": ""},
  "related": ["parts", "collectors", "tank"],
  "tr": {

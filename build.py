@@ -194,7 +194,7 @@ def business_schema(lang):
     s = B["social"]
     return {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BIZ_ID,
             "name": f'{B["brand"]} – {B["legal_name"]}', "alternateName": ["Pınar Isı", "Antalya Günısı", B["brand_sub"]],
-            "url": absu(f"{lang}/"), "telephone": B["phone_tel"], "image": absu("assets/img/og-pinar-isi.jpg"),
+            "url": absu(f"{lang}/"), "telephone": B["phone_tel"], "image": [absu("assets/img/og-pinar-isi.jpg"), absu("assets/img/foto/pinar-isi-magaza-kepez-640.webp")],
             "logo": absu("assets/img/logo.svg"), "foundingDate": str(B["founded"]),
             "address": {"@type": "PostalAddress", "streetAddress": "Esentepe Mah. Şehitler Cad. No:39A",
                         "addressLocality": "Kepez", "addressRegion": "Antalya", "postalCode": B["address"]["postal_code"],
@@ -469,6 +469,7 @@ def videos_html(lang):
 <span class="yt-play">{icon("play")}</span></button></div>''' for i, v in enumerate(vids))
     return f'<div class="yt-grid">{items}</div>'
 
+SHOP_CAP = {'tr': 'Dükkânımız: Esentepe Mah. Şehitler Cad. No:39A, Kepez/Antalya', 'en': 'Our shop: Esentepe Mah. Şehitler Cad. No:39A, Kepez/Antalya', 'ru': 'Наш магазин: Esentepe Mah. Şehitler Cad. No:39A, Кепез/Анталья', 'de': 'Unser Geschäft: Esentepe Mah. Şehitler Cad. Nr. 39A, Kepez/Antalya'}
 MAP_TITLE = {"tr": "Pınar Isı konumu – Google Haritalar", "en": "Pınar Isı location – Google Maps",
              "ru": "Pınar Isı на карте – Google Карты", "de": "Pınar Isı Standort – Google Maps"}
 
@@ -544,7 +545,7 @@ def build_pages():
         vals = "".join(f"<li>{icon('check')} {E(v)}</li>" for v in A["values"])
         body = section(f'''<div class="prose-grid"><div class="prose">{"".join(f"<p>{E(p)}</p>" for p in A["body"])}
 <h2>{E(A["values_h"])}</h2><ul class="ticks">{vals}</ul></div>
-<div class="side-pics">{picture(cur, "pinar-isi-bina-ve-servis-araci", "Pınar Isı servis aracı ve çatı montajı", "tall")}{picture(cur, "pinar-isi-tabela-depolar", "Pınar Isı harfli depolar")}</div></div>''') \
+<div class="side-pics">{picture(cur, "pinar-isi-magaza-kepez", "Pınar Isı Günısı & Su Arıtma dükkânı – Kepez Esentepe, Şehitler Cad. 39A", "tall")}{picture(cur, "pinar-isi-servis-araci", "Pınar Isı servis aracı")}</div></div>''') \
             + section(f'<div class="sec-h"><h2>{E(HOME[lang]["gallery_h"])}</h2></div>{gallery_html(lang, cur)}', "sec-alt") \
             + section(f'<div class="sec-h"><h2>{E(HOME[lang]["services_h"])}</h2></div>{svc_cards(lang, cur)}')
         add_page(lang=lang, path=cur, key="about", group="about", nav="about", title=A["title"], meta=A["meta"], h1=A["h1"],
@@ -678,7 +679,7 @@ def build_pages():
         # ---- İLETİŞİM ----
         t, m, h1, lead = CONTACT[lang]; cur = lp(lang, "contact")
         add_page(lang=lang, path=cur, key="contact", group="contact", nav="contact", title=t, meta=m, h1=h1, hero=page_head(h1, lead),
-                 body=section(contact_cards(lang, cur) + map_block(lang)), crumbs=[crumb_home, (h1, cur)],
+                 body=section(contact_cards(lang, cur) + f'<figure class="shop-photo">{picture(cur, "pinar-isi-magaza-kepez", SHOP_CAP[lang])}<figcaption>{E(SHOP_CAP[lang])}</figcaption></figure>' + map_block(lang)), crumbs=[crumb_home, (h1, cur)],
                  schemas=[business_schema(lang)], preset={})
 
         # ---- SERVİS TALEBİ ----

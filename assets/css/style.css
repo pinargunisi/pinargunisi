@@ -356,3 +356,5 @@ address .ic{color:var(--sun);margin-top:4px}
 
 .steps-list{counter-reset:st;list-style:none;padding:0;margin:0 0 1.5rem}.steps-list li{counter-increment:st;position:relative;padding:.35rem 0 .35rem 2.6rem;margin:.4rem 0}.steps-list li::before{content:counter(st);position:absolute;left:0;top:.2rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--wa);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .price-link{font-weight:600;white-space:nowrap}
+
+.shop-photo{margin:1.5rem auto 0;max-width:640px}.shop-photo img{width:100%;height:auto;border-radius:14px;display:block}.shop-photo figcaption{font-size:.9rem;color:var(--muted,#555);margin-top:.4rem;text-align:center}
