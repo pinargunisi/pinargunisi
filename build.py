@@ -585,7 +585,7 @@ def build_pages():
 <div class="phead-pic">{pic}</div></div></section>'''
             extra_water = ""
             if s["key"] == "water":
-                prods = [p for p in PRODUCTS if p["key"] in ("water_device", "filters")]
+                prods = [p for p in PRODUCTS if p["key"] in ("water_device", "softener", "filters")]
                 extra_water = section(f'<div class="sec-h"><h2>{E(u["nav"]["products"])}</h2></div>' + product_cards(lang, cur, prods), "sec-alt")
             body = section(f'''<div class="svc-grid"><div class="prose">{intro}
 <h2>{E(u["scope"])}</h2><ul class="ticks cols2">{scope}</ul>

@@ -243,6 +243,7 @@ SYSTEM_TYPES = [
   ("pu", {"tr": "Poliüretan izolasyonlu sistem", "en": "Polyurethane-insulated system", "ru": "Система с полиуретановой изоляцией", "de": "System mit PU-Isolierung"}),
   ("vacuum", {"tr": "Vakum tüplü sistem", "en": "Evacuated-tube system", "ru": "Вакуумная трубчатая система", "de": "Vakuumröhrensystem"}),
   ("water_device", {"tr": "Su arıtma cihazı", "en": "Water purifier", "ru": "Фильтр очистки воды", "de": "Wasseraufbereitungsgerät"}),
+  ("softener", {"tr": "Su yumuşatma (kireç önleme) cihazı", "en": "Water softener", "ru": "Умягчитель воды", "de": "Wasserenthärter"}),
   ("unknown", {"tr": "Bilmiyorum / emin değilim", "en": "I don't know / not sure", "ru": "Не знаю / не уверен(а)", "de": "Weiß nicht / unsicher"}),
   ("other", {"tr": "Diğer", "en": "Other", "ru": "Другое", "de": "Sonstiges"}),
 ]
