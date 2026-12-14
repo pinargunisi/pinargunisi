@@ -620,8 +620,11 @@ def build_pages():
 <div class="btns"><a class="btn btn-wa btn-lg" href="#talep">{icon("wa")} {E(u["ask_price"])}</a><a class="btn btn-ghost" href="tel:{B["phone_tel"]}">{icon("phone")} {E(u["call"])}</a></div>
 <p><a class="link-arrow" href="{rel(cur, lp(lang, "svc:" + svc["key"]))}">{E(svc[lang]["name"])} {icon("arrow")}</a></p></div></div>''') \
                 + section(f'<h2>{E(PP["h1"])}</h2>' + product_cards(lang, cur, [x for x in PRODUCTS if x["key"] != p["key"]][:3]), "sec-alt")
-            pschema = {"@context": "https://schema.org", "@type": "Product", "name": name, "description": desc,
-                       "brand": {"@type": "Brand", "name": "Pınar Isı"}, "image": absu("assets/img/og-pinar-isi.jpg")}
+            # Fiyat yayınlanmadığı için Product yerine Service (Google ürün snippet'i offers/review ister)
+            pimg = absu("assets/img/og-pinar-isi.jpg") if p["img"].startswith("svg:") else absu(f"assets/img/foto/{p['img']}-640.webp")
+            pschema = {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
+                       "serviceType": name, "image": pimg, "url": absu(cur),
+                       "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "City", "name": "Antalya"}}
             add_page(lang=lang, path=cur, key="prod:" + p["key"], group="prod:" + p["key"], nav="products",
                      title=f"{name} | Antalya – Pınar Isı", meta=f"{desc[:120].rsplit(' ',1)[0]}… {u['product_lead']}"[:158],
                      h1=name, hero=page_head(name), body=body,
