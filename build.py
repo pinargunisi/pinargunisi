@@ -8,6 +8,11 @@ Yalnızca Python standart kütüphanesi kullanır (GitHub Actions'ta ek kurulum 
 import json, os, re, shutil, html, datetime, urllib.parse
 from content_ui import LANGS, LANG_NAMES, LOCALES, UI, CATEGORIES, SERVICE_TYPES, SYSTEM_TYPES
 from content_services import SERVICES
+from content_price import PRICE
+PRICE_LINK = {"tr": "Günısı fiyatını neler belirler?", "en": "What affects the price?",
+              "ru": "От чего зависит цена?", "de": "Wovon hängt der Preis ab?"}
+def price_link(lang, cur):
+    return f'<a class="price-link" href="{rel(cur, lp(lang, "price"))}">{E(PRICE_LINK[lang])} &rarr;</a>'
 from content_pages import (PRODUCTS, PRODUCTS_PAGE, HOME, GALLERY, ABOUT, SERVICES_HUB, FAQ, FAQ_PAGE,
                            CONTACT, REQUEST_PAGE, REGIONS, LEGAL, UPDATED, LEGAL_UPDATED_LABEL, LEGAL_TRACKING)
 
@@ -39,7 +44,7 @@ SVC_BY_KEY = {s["key"]: s for s in SERVICES}
 P = {  # sayfa anahtarı -> dil içi yol
     "home": "", "about": "hakkimizda/", "services": "hizmetlerimiz/", "products": "urunlerimiz/",
     "regions": "hizmet-bolgeleri/", "antalya": "antalya-gunisi/", "faq": "sik-sorulan-sorular/",
-    "contact": "iletisim/", "request": "servis-talebi/",
+    "contact": "iletisim/", "request": "servis-talebi/", "price": "gunisi-fiyatlari/",
     "privacy": "gizlilik-politikasi/", "kvkk": "kvkk-aydinlatma-metni/", "cookies": "cerez-politikasi/",
 }
 for s in SERVICES: P["svc:" + s["key"]] = s["slug"] + "/"
@@ -259,6 +264,7 @@ def footer(lang, cur):
     reg = "".join(f'<li><a href="{rel(cur, lp(lang, "dist:" + d["key"]))}">{E(u["district_page"].format(d=d["name"]))}</a></li>' for d in DISTRICTS)
     reg += f'<li><a href="{rel(cur, lp(lang, "regions"))}">{E(u["all_regions"])}</a></li>'
     corp = "".join(f'<li><a href="{rel(cur, lp(lang, k))}">{E(u["nav"][n])}</a></li>' for k, n in [("about", "about"), ("services", "services"), ("products", "products"), ("faq", "faq"), ("contact", "contact")])
+    corp += f'<li><a href="{rel(cur, lp(lang, "price"))}">{E(PRICE[lang]["footer_label"])}</a></li>'
     legal = "".join(f'<a href="{rel(cur, lp(lang, k))}">{E(u[k])}</a>' for k in ["privacy", "kvkk", "cookies"])
     if GTM: legal += f'<button type="button" class="link-btn cookie-settings">{E(u["consent_settings"])}</button>'
     return f'''<footer class="site-footer"><div class="wrap">
@@ -545,6 +551,20 @@ def build_pages():
                  hero=page_head(A["h1"], u["slogan"]), body=body, crumbs=[crumb_home, (A["h1"], cur)],
                  schemas=[business_schema(lang)], preset={})
 
+        # ---- FİYAT REHBERİ ----
+        F = PRICE[lang]; cur = lp(lang, "price")
+        factors = "".join(f'<li>{icon("check")}<div><strong>{E(a)}</strong><span>{E(b)}</span></div></li>' for a, b in F["factors"])
+        steps = "".join(f"<li>{E(x)}</li>" for x in F["steps"])
+        body = section(f'''<div class="prose-grid"><div class="prose">{"".join(f"<p>{E(p)}</p>" for p in F["intro"])}
+<h2>{E(F["factors_h"])}</h2><ul class="why">{factors}</ul></div>
+<div class="side-pics">{picture(cur, "krom-depo-iki-kollektor", F["h1"] + " – Pınar Isı", "tall")}{picture(cur, "kepez-cati-gunisi-depolari", "Kepez çatı günısı montajı – Pınar Isı")}</div></div>''') \
+            + section(f'''<div class="prose"><h2>{E(F["steps_h"])}</h2><ol class="steps-list">{steps}</ol>
+<h2>{E(F["repair_h"])}</h2><p>{E(F["repair"])}</p></div>{cta_band(lang, cur, F["cta"])}''', "sec-alt") \
+            + section(f'<div class="sec-h"><h2>{E(F["faq_h"])}</h2></div>{faq_html(F["faq"], open_first=True)}')
+        add_page(lang=lang, path=cur, key="price", group="price", title=F["title"], meta=F["meta"], h1=F["h1"],
+                 hero=page_head(F["h1"], F["lead"]), body=body, crumbs=[crumb_home, (F["h1"], cur)],
+                 schemas=[business_schema(lang)], preset={})
+
         # ---- HİZMETLER HUB ----
         t, m, h1, lead = SERVICES_HUB[lang]; cur = lp(lang, "services")
         add_page(lang=lang, path=cur, key="services", group="services", title=t, meta=m, h1=h1,
@@ -585,7 +605,7 @@ def build_pages():
         # ---- ÜRÜNLER ----
         PP = PRODUCTS_PAGE[lang]; cur = lp(lang, "products")
         add_page(lang=lang, path=cur, key="products", group="products", nav="products", title=PP["title"], meta=PP["meta"], h1=PP["h1"],
-                 hero=page_head(PP["h1"], PP["lead"]), body=section(product_cards(lang, cur, PRODUCTS)) + section(f'<p class="price-note">{E(u["price_note"])}</p>'),
+                 hero=page_head(PP["h1"], PP["lead"]), body=section(product_cards(lang, cur, PRODUCTS)) + section(f'<p class="price-note">{E(u["price_note"])} {price_link(lang, cur)}</p>'),
                  crumbs=[crumb_home, (PP["h1"], cur)], preset={"category": "quote"})
         for p in PRODUCTS:
             name, desc = p[lang]; cur = lp(lang, "prod:" + p["key"])
@@ -595,7 +615,7 @@ def build_pages():
             svc = SVC_BY_KEY["water" if p["service"].startswith("water") else ("tank" if p["service"] == "tank" else ("collectors" if p["service"] == "collector" else "systems"))]
             body = section(f'''<div class="prod-detail"><div class="prod-pic">{pic}<p class="small muted">{E(u["illustration_note"]) if p["img"].startswith("svg:") else E(PP["lead"].split(". ")[-1])}</p></div>
 <div class="prose"><h2>{E(PP["detail_h"])}</h2><p>{E(desc)}</p><h2>{E(PP["suits"])}</h2><p>{E(PP["suits_text"])}</p>
-<p class="price-note">{E(u["price_note"])}</p>
+<p class="price-note">{E(u["price_note"])} {price_link(lang, cur)}</p>
 <div class="btns"><a class="btn btn-wa btn-lg" href="#talep">{icon("wa")} {E(u["ask_price"])}</a><a class="btn btn-ghost" href="tel:{B["phone_tel"]}">{icon("phone")} {E(u["call"])}</a></div>
 <p><a class="link-arrow" href="{rel(cur, lp(lang, "svc:" + svc["key"]))}">{E(svc[lang]["name"])} {icon("arrow")}</a></p></div></div>''') \
                 + section(f'<h2>{E(PP["h1"])}</h2>' + product_cards(lang, cur, [x for x in PRODUCTS if x["key"] != p["key"]][:3]), "sec-alt")
