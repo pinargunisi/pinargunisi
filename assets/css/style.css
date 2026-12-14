@@ -351,3 +351,5 @@ address .ic{color:var(--sun);margin-top:4px}
 .cookie .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .link-btn{background:none;border:0;padding:0;font:inherit;color:#e7eef8;cursor:pointer;text-decoration:underline}
 .link-btn:hover{color:var(--sun)}
+
+.btn-review{background:#fff;border-color:var(--line);color:var(--navy)}.btn-review .ic{color:#b45309}.btn-review:hover{border-color:var(--navy);background:#fff;color:var(--navy)}

@@ -63,6 +63,7 @@ def wa_link(text): return f"https://wa.me/{B['whatsapp_number']}?text=" + urllib
 
 # ---------------- ikonlar ----------------
 ICONS = {
+    "star": '<path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9z" fill="currentColor" stroke="none"/>',
  "phone": '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/>',
  "wa": '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>',
  "sun": '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
@@ -471,7 +472,8 @@ def map_block(lang):
     frame = re.sub(r"<iframe\b", f'<iframe title="{E(MAP_TITLE[lang])}"', B["maps_iframe"], count=1)
     return f'''<div class="map-box">{frame}</div>
 <div class="map-links"><a class="btn btn-navy" href="{B["maps_directions_url"]}" target="_blank" rel="noopener">{icon("pin")} {E(u["directions"])}</a>
-<a class="btn btn-ghost" href="{B["maps_listing_url"]}" target="_blank" rel="noopener">{E(u["open_maps"])}</a></div>'''
+<a class="btn btn-ghost" href="{B["maps_listing_url"]}" target="_blank" rel="noopener">{E(u["open_maps"])}</a>
+<a class="btn btn-review" href="{B["google_review_url"]}" target="_blank" rel="noopener">{icon("star")} {E(u["review_us"])}</a></div>'''
 
 def contact_cards(lang, cur):
     u = UI[lang]; s = B["social"]
