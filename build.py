@@ -776,6 +776,8 @@ def build():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     host = urllib.parse.urlparse(SITE).netloc
+    # Yandex Webmaster site doğrulama dosyası
+    write("yandex_01cd31670c5e4727.html", '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n</head>\n<body>Verification: 01cd31670c5e4727</body>\n</html>\n')
     if not host.endswith("github.io"):   # yalnızca özel alan adında CNAME yaz
         write("CNAME", host + "\n")
     write(".nojekyll", "")
