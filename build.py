@@ -774,7 +774,7 @@ def build():
         pr = "1.0" if p["key"] == "home" else ("0.9" if p["key"].startswith(("svc:", "dist:")) else "0.7")
         urls.append(f"<url>\n  <loc>{absu(p['path'])}</loc>\n  <lastmod>{today}</lastmod>\n  <priority>{pr}</priority>{alts}\n</url>")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nUser-agent: Yandex\nAllow: /\nClean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&gclid&gbraid&wbraid&fbclid&yclid&igsh\n\nSitemap: {SITE}/sitemap.xml\n")
     host = urllib.parse.urlparse(SITE).netloc
     # Yandex Webmaster site doğrulama dosyası
     write("yandex_01cd31670c5e4727.html", '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n</head>\n<body>Verification: 01cd31670c5e4727</body>\n</html>\n')
