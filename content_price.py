@@ -5,12 +5,12 @@ müşteriyi fotoğraf göndererek net fiyat almaya yönlendirir."""
 
 PRICE = {
 "tr": {
-  "title": "Günısı Fiyatları Antalya – Fiyatı Neler Belirler? | Pınar Isı",
-  "meta": "Antalya'da günısı fiyatı depo litresine, sistem tipine, kollektör sayısına ve çatıya göre değişir. Fotoğraf gönderin, sisteminize göre net fiyat verelim.",
-  "h1": "Günısı Fiyatları: Fiyatı Neler Belirler?",
+  "title": "Günısı ve Güneş Enerjisi Fiyatları Antalya – Neler Belirler? | Pınar Isı",
+  "meta": "Antalya günısı ve güneş enerjisi fiyatları: fiyat depo litresine, sistem tipine, kollektör sayısına ve çatıya göre değişir. Fotoğraf gönderin, sisteminize göre net fiyat verelim.",
+  "h1": "Günısı ve Güneş Enerjisi Fiyatları: Fiyatı Neler Belirler?",
   "lead": "Her ev ve her çatı farklı. Doğru fiyatı, sisteminizi görerek veriyoruz.",
   "intro": [
-    "\"Günısı fiyatları ne kadar?\" en sık aldığımız soru. Tek bir fiyat söylemek kolay ama çoğu zaman yanıltıcı olur; çünkü aynı görünen iki sistem arasında depo, kollektör ve montaj koşulları nedeniyle ciddi fark olabilir.",
+    "\"Günısı fiyatları ne kadar?\", \"güneş enerjisi fiyatları ne kadar?\" ya da \"kollektör fiyatları ne kadar?\" en sık aldığımız sorular. Tek bir fiyat söylemek kolay ama çoğu zaman yanıltıcı olur; çünkü aynı görünen iki sistem arasında depo, kollektör ve montaj koşulları nedeniyle ciddi fark olabilir.",
     "Bu yüzden sitemizde liste fiyatı yayınlamıyoruz. Aşağıda fiyatı belirleyen başlıca etkenleri bulabilirsiniz; sisteminizin ya da çatınızın fotoğrafını gönderdiğinizde size özel net fiyatı bildiriyoruz.",
   ],
   "factors_h": "Günısı fiyatını belirleyen etkenler",

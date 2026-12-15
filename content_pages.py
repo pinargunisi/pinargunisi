@@ -40,7 +40,7 @@ PRODUCTS = [
   "ru": ("Бытовой фильтр для воды", "Системы очистки воды под мойку — продажа, установка и регулярная замена картриджей."),
   "de": ("Haushalts-Wasseraufbereitung", "Untertisch-Geräte für den Haushalt – Lieferung, Montage und regelmäßiger Filterwechsel.")},
  {"key": "softener", "slug": "su-yumusatma-cihazi", "img": "su-yumusatma-cihazi", "system": "softener", "service": "water",
-  "tr": ("Su Yumuşatma (Kireç Önleme) Cihazı", "Şebeke girişine kurulan, suyun sertliğini azaltarak tesisatta, günısı deposunda ve beyaz eşyalarda kireç birikimini önlemeye yardımcı olan cihaz. Ön filtreyle birlikte kurulur; evinize uygun kapasiteyi birlikte belirleyelim."),
+  "tr": ("Su Yumuşatma (Kireç Önleme) Cihazı", "Bina (şebeke) girişine kurulan, suyun sertliğini azaltarak tesisatta, günısı deposunda ve beyaz eşyalarda kireç birikimini önlemeye yardımcı olan cihaz. Ön filtreyle birlikte kurulur; evinize uygun kapasiteyi birlikte belirleyelim."),
   "en": ("Water Softener (Scale Prevention)", "Installed at the main water inlet to reduce hardness and help prevent limescale in pipes, solar water tanks and appliances. Fitted with a pre-filter; we help you choose the right capacity."),
   "ru": ("Умягчитель воды (защита от накипи)", "Устанавливается на входе водопровода, снижает жёсткость и помогает защитить трубы, бак солнечного водонагревателя и технику от накипи. Ставится с предфильтром; поможем подобрать производительность."),
   "de": ("Wasserenthärter (Kalkschutz)", "Wird am Hauswasseranschluss installiert, reduziert die Wasserhärte und hilft, Kalk in Leitungen, Solarspeicher und Geräten zu vermeiden. Mit Vorfilter; wir helfen bei der passenden Kapazität.")},
@@ -60,10 +60,10 @@ PRODUCTS_PAGE = {
 
 # ---------- ANA SAYFA ----------
 HOME = {
- "tr": {"title": "Antalya Günısı ve Güneş Enerjili Sıcak Su Sistemleri | Pınar Isı",
-  "meta": "Antalya Günısı – Pınar Isı: 1987'den beri Antalya'da günısı satışı, montajı, bakım-onarım, kollektör ve depo değişimi, yedek parça ve su arıtma. WhatsApp'tan servis isteyin.",
+ "tr": {"title": "Antalya Günısı ve Güneş Enerjisi – Satış, Montaj, Tamir | Pınar Isı",
+  "meta": "Antalya günısı ve güneş enerjisi sistemleri: 1987'den beri satış, montaj, tamir, bakım, kollektör ve depo değişimi, yedek parça ve su arıtma. Fiyat için WhatsApp'tan yazın.",
   "h1": "Antalya Günısı ve Güneş Enerjili Sıcak Su Sistemleri",
-  "lead": "1987'den beri Antalya'da güneş enerjisi sistemleri, sıcak su depoları, kollektör, yedek parça, montaj, bakım, onarım ve su arıtma çözümleri sunuyoruz.",
+  "lead": "1987'den beri Antalya'da günısı (gün ısı) ve güneş enerjisi sistemleri, sıcak su depoları, kollektör, yedek parça, montaj, bakım, onarım ve su arıtma çözümleri sunuyoruz.",
   "btn_products": "Ürünlerimizi İncele",
   "trust": [("1987'den beri", "sektör tecrübesi"), ("Babadan oğula", "devam eden aile işletmesi"), ("Satış · montaj", "bakım ve onarım"), ("Güneş enerjisi", "ve su arıtma çözümleri")],
   "services_h": "Hizmetlerimiz", "services_lead": "Güneş enerjili sıcak su sistemlerinden su arıtmaya kadar satış, montaj ve teknik servis.",
