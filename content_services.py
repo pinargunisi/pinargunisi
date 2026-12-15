@@ -65,7 +65,7 @@ SERVICES = [
  "related": ["systems", "maintenance", "parts"],
  "tr": {
   "name": "Güneş Enerjisi Kollektörleri", "short": "Kollektör satışı, değişimi, panel montajı ve performans kontrolü.",
-  "title": "Güneş Enerjisi Kollektörü Antalya – Satış, Değişim, Fiyat Teklifi | Pınar Isı",
+  "title": "Güneş Enerjisi Kollektörü Antalya – Satış ve Değişim | Pınar Isı",
   "meta": "Antalya'da güneş enerjisi kollektörü satışı, kollektör değişimi, panel montajı, bağlantı ve arızalı kollektör onarımı. Fotoğraf gönderin, WhatsApp'tan teklif alın.",
   "h1": "Antalya Güneş Enerjisi Kollektörü Satışı ve Değişimi",
   "intro": ["Kollektörler, güneş enerjili sistemin suyu ısıtan kısmıdır. Camı kırılan, içinden su sızdıran, kireçlenen ya da yıllar içinde verimi düşen kollektörler sistemin tamamının performansını etkiler.",
