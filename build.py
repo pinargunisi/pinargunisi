@@ -23,7 +23,17 @@ B = CFG["business"]
 SITE = CFG["site_url"].rstrip("/")
 BASE = urllib.parse.urlparse(SITE).path.rstrip("/")  # alt klasör (github.io/<repo>) için önek
 YEAR = datetime.date.today().year
-ASSET_V = datetime.datetime.now().strftime("%Y%m%d%H%M")
+import hashlib
+def _asset_hash():
+    """Önbellek sürümü dosya içeriğinden: CSS/JS değişmedikçe sayfalar değişmez."""
+    h = hashlib.sha256()
+    base = os.path.dirname(os.path.abspath(__file__))
+    cfg = sorted(os.path.join("config", f) for f in os.listdir(os.path.join(base, "config")) if f.endswith(".json"))
+    for f in ["assets/css/style.css", "assets/js/main.js"] + cfg:  # regions.js config'ten üretilir
+        fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), f)
+        if os.path.exists(fp): h.update(open(fp, "rb").read())
+    return h.hexdigest()[:10]
+ASSET_V = _asset_hash()
 E = html.escape
 GTM = (CFG.get("analytics", {}).get("gtm_id") or "").strip()
 if GTM and not re.fullmatch(r"GTM-[A-Z0-9]{4,12}", GTM): raise SystemExit("gtm_id hatalı: " + GTM)
@@ -671,6 +681,9 @@ def build_pages():
         # kepez-gunisi -> yönlendirme
         add_page(lang=lang, path=f"{lang}/kepez-gunisi/", key="redir", group=None, title=R["d_h1"].format(d="Kepez"), meta="", h1="",
                  body="", redirect=lp(lang, "dist:kepez"), form=False)
+        # yanlış paylaşılmış /fiyatlar/ adresi -> fiyat sayfası
+        add_page(lang=lang, path=f"{lang}/fiyatlar/", key="redir", group=None, title=PRICE[lang]["h1"], meta="", h1="",
+                 body="", redirect=lp(lang, "price"), form=False)
 
         # ---- SSS ----
         t, m, h1 = FAQ_PAGE[lang]; cur = lp(lang, "faq")

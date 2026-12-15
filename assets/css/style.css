@@ -50,7 +50,7 @@ p{margin:0 0 1em}
 /* Üst bar */
 .topbar{background:var(--navy);color:#dfe7f2;font-size:.88rem}
 .topbar-in{display:flex;align-items:center;gap:22px;min-height:40px}
-.tb-item{display:inline-flex;align-items:center;gap:6px;color:#dfe7f2;text-decoration:none;white-space:nowrap}
+.tb-item{display:inline-flex;align-items:center;gap:6px;color:#dfe7f2;text-decoration:none;white-space:nowrap;min-height:32px}
 a.tb-item:hover{color:var(--sun)}
 .tb-item .ic{color:var(--sun)}
 .langs{margin-left:auto;display:flex;gap:2px}
