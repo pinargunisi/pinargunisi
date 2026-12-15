@@ -10,7 +10,7 @@ PRICE = {
   "h1": "Günısı ve Güneş Enerjisi Fiyatları: Fiyatı Neler Belirler?",
   "lead": "Her ev ve her çatı farklı. Doğru fiyatı, sisteminizi görerek veriyoruz.",
   "intro": [
-    "\"Günısı fiyatları ne kadar?\", \"güneş enerjisi fiyatları ne kadar?\" ya da \"kollektör fiyatları ne kadar?\" en sık aldığımız sorular. Tek bir fiyat söylemek kolay ama çoğu zaman yanıltıcı olur; çünkü aynı görünen iki sistem arasında depo, kollektör ve montaj koşulları nedeniyle ciddi fark olabilir.",
+    "\"Günısı fiyatları ne kadar?\", \"güneş enerjisi fiyatları ne kadar?\" ya da \"kollektör fiyatları ne kadar?\" en sık aldığımız sorular. Aynı soru \"günısı kazanı fiyatı\" ya da \"gün ısı paneli fiyatları\" olarak da sorulur; cevap hepsinde aynı etkenlere bağlıdır. Tek bir fiyat söylemek kolay ama çoğu zaman yanıltıcı olur; çünkü aynı görünen iki sistem arasında depo, kollektör ve montaj koşulları nedeniyle ciddi fark olabilir.",
     "Bu yüzden sitemizde liste fiyatı yayınlamıyoruz. Aşağıda fiyatı belirleyen başlıca etkenleri bulabilirsiniz; sisteminizin ya da çatınızın fotoğrafını gönderdiğinizde size özel net fiyatı bildiriyoruz.",
   ],
   "factors_h": "Günısı fiyatını belirleyen etkenler",

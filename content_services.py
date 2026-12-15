@@ -65,14 +65,15 @@ SERVICES = [
  "related": ["systems", "maintenance", "parts"],
  "tr": {
   "name": "Güneş Enerjisi Kollektörleri", "short": "Kollektör satışı, değişimi, panel montajı ve performans kontrolü.",
-  "title": "Güneş Enerjisi Kollektörü Antalya – Satış ve Değişim | Pınar Isı",
+  "title": "Günısı Paneli ve Kollektör Antalya – Satış, Değişim | Pınar Isı",
   "meta": "Antalya'da güneş enerjisi kollektörü satışı, kollektör değişimi, panel montajı, bağlantı ve arızalı kollektör onarımı. Fotoğraf gönderin, WhatsApp'tan teklif alın.",
-  "h1": "Antalya Güneş Enerjisi Kollektörü Satışı ve Değişimi",
-  "intro": ["Kollektörler, güneş enerjili sistemin suyu ısıtan kısmıdır. Camı kırılan, içinden su sızdıran, kireçlenen ya da yıllar içinde verimi düşen kollektörler sistemin tamamının performansını etkiler.",
+  "h1": "Antalya Günısı Paneli (Güneş Enerjisi Kollektörü) Satışı ve Değişimi",
+  "intro": ["Kollektörler (halk arasında günısı paneli ya da gün ısı paneli denir), güneş enerjili sistemin suyu ısıtan kısmıdır. Elektrik üreten güneş panelleriyle karıştırılmamalıdır; günısı paneli yalnızca suyu ısıtır. Camı kırılan, içinden su sızdıran, kireçlenen ya da yıllar içinde verimi düşen kollektörler sistemin tamamının performansını etkiler.",
             "Pınar Isı olarak yeni kollektör satışı, mevcut kollektörün değişimi, panellerin çatıya montajı ve bağlantılarının yenilenmesi hizmetlerini veriyoruz. Arızalı kollektörlerde önce onarım imkânını değerlendiriyoruz."],
   "scope": ["Kollektör satışı", "Kollektör değişimi", "Panel montajı", "Kollektör bağlantıları", "Performans kontrolü", "Arızalı kollektörlerin onarımı"],
   "systems": ["Düz yüzeyli (plakalı) kollektörler", "Açık ve kapalı devre sistem kollektörleri", "Vakum tüplü sistemler"],
   "faq": [("Kollektörün değişmesi gerektiğini nasıl anlarım?", "Camda kırık, kasada su sızıntısı, kollektör altında ıslaklık veya güneşli günlerde bile suyun yeterince ısınmaması değişim ya da onarım ihtiyacına işaret edebilir. Fotoğraf gönderirseniz ön değerlendirme yaparız."),
+          ("Günısı paneli ile elektrik üreten güneş paneli aynı şey mi?", "Hayır. Günısı paneli (kollektör) güneşin ısısıyla suyu ısıtır ve sıcak su sağlar. Elektrik üreten güneş panelleri (fotovoltaik) ise farklı bir sistemdir; biz güneş enerjili sıcak su sistemleri üzerinde çalışıyoruz."),
           ("Kırık camlı kollektör tamir edilir mi?", "Kollektörün durumuna göre değişir. İç bakır/alüminyum yapı sağlamsa onarım mümkün olabilir; değilse değişim önerilir. Kararı yerinde kontrolden sonra birlikte veririz."),
           ("Sadece bir kollektörü değiştirebilir miyim?", "Evet, sistemle uyumlu bir kollektör bulunduğunda yalnızca arızalı olan değiştirilebilir. Mevcut kollektörünüzün etiket veya ölçü fotoğrafı uyumlu parçayı bulmamızı kolaylaştırır.")]
  },
@@ -122,15 +123,16 @@ SERVICES = [
  "related": ["systems", "collectors", "plumbing"],
  "tr": {
   "name": "Sıcak Su Deposu ve Tank Sistemleri", "short": "Depo satışı, depo değişimi, krom ve izolasyonlu depolar, montaj.",
-  "title": "Antalya Güneş Enerjisi Deposu ve Günısı Deposu Değişimi – Pınar Isı",
+  "title": "Günısı Deposu ve Sıcak Su Kazanı Antalya – Satış, Değişim | Pınar Isı",
   "meta": "Antalya'da güneş enerjisi deposu satışı ve değişimi: krom depo, izolasyonlu depo, depo montajı, tank ve bağlantı ekipmanları. WhatsApp'tan fiyat teklifi isteyin.",
-  "h1": "Antalya Güneş Enerjisi Deposu (Sıcak Su Deposu) Satışı ve Değişimi",
-  "intro": ["Depo, kollektörlerde ısınan suyu saklayan ve evinize ulaştıran parçadır. Paslanan, delinen, su kaçıran ya da izolasyonu bozulan depolar hem su kaybına hem de suyun çabuk soğumasına neden olur.",
+  "h1": "Antalya Günısı Deposu (Sıcak Su Kazanı) Satışı ve Değişimi",
+  "intro": ["Depo (halk arasında günısı kazanı ya da sıcak su kazanı da denir), kollektörlerde ısınan suyu saklayan ve evinize ulaştıran parçadır. Paslanan, delinen, su kaçıran ya da izolasyonu bozulan depolar hem su kaybına hem de suyun çabuk soğumasına neden olur.",
             "Mevcut sisteminize uygun depo seçimini, eski deponun sökülmesini, yeni deponun şasesine yerleştirilmesini ve bağlantılarının yapılmasını tek seferde planlıyoruz."],
-  "scope": ["Sıcak su deposu satışı", "Depo değişimi", "Krom depo sistemleri", "İzolasyonlu depo sistemleri", "Depo montajı", "Tank ve bağlantı ekipmanları"],
+  "scope": ["Sıcak su deposu satışı", "Depo değişimi", "Krom depo sistemleri", "İzolasyonlu depo sistemleri", "Depo montajı", "Tank ve bağlantı ekipmanları", "Günısı kazanı (sıcak su kazanı) değişimi"],
   "systems": ["Krom depolar", "Poliüretan izolasyonlu depolar", "Açık devre ve kapalı devre depolar", "Soğuk su (besleme) tankları"],
   "faq": [("Günısı deposu neden su kaçırır?", "Zamanla oluşan korozyon, kireç, yıpranmış bağlantı elemanları veya şamandıra arızası depodan su gelmesine yol açabilir. Kaçağın yerine göre bazen yalnızca bağlantı veya şamandıra değişimi yeterli olur."),
           ("Depo değişiminde kollektörler de değişir mi?", "Gerekmedikçe hayır. Kollektörler sağlamsa yalnızca depo değiştirilir; ancak yeni deponun mevcut kollektörlerle uyumlu olması gerekir."),
+          ("Günısı kazanı fiyatı ne kadar?", "Kazan (depo) fiyatı litresine, krom ya da izolasyonlu olmasına ve mevcut şaseye uyumuna göre değişir. Sisteminizin fotoğrafını WhatsApp'tan gönderin, uygun kazanı ve net fiyatı bildirelim."),
           ("Krom depo ile izolasyonlu depo arasındaki fark nedir?", "Bu ifadeler deponun gövde malzemesi ve ısı yalıtımıyla ilgilidir. Hangi deponun uygun olduğu sistem tipine ve kullanıma göre değişir; mevcut sisteminizin fotoğrafıyla size seçenekleri anlatırız.")]
  },
  "en": {
@@ -188,6 +190,8 @@ SERVICES = [
   "systems": ["Açık devre sistemler", "Krom kapalı devre sistemler", "Poliüretan izolasyonlu sistemler", "Vakum tüplü sistemler"],
   "faq": [("Günısı su kaçağı nasıl giderilir?", "Önce kaçağın yeri bulunur: depo gövdesi, rakor ve bağlantılar, şamandıra ya da kollektör olabilir. Bağlantı veya conta kaynaklı kaçaklar genellikle parça değişimiyle giderilir; gövdesi delinmiş depo veya kollektörde ise onarım ya da değişim gerekir. Çatıya çıkmak tehlikeli olabileceği için kontrolü ustaya bırakmanızı öneririz."),
           ("Güneş enerjisi kireç temizliği ne zaman yapılmalı?", "Suyun sertliğine ve kullanım yoğunluğuna bağlıdır. Sıcak suyun azalması veya geç ısınması kireçlenme belirtisi olabilir. Sisteminizi kontrol edip temizlik gerekip gerekmediğini söyleriz."),
+          ("Günısıdan sıcak su akmıyor, sebebi ne olabilir?", "En sık nedenler; şamandıranın arızalanması nedeniyle deponun dolmaması, kapalı kalan bir vana, hatta hava yapması, kireçlenme ya da boru bağlantılarındaki bir sorundur. Önce şebeke suyunun gelip gelmediğini ve vanaları kontrol edin; sorun sürerse durumu WhatsApp'tan video ile gönderin, arızayı birlikte tespit edelim."),
+          ("Şamandıra bozulursa ne olur?", "Şamandıra deponun su seviyesini ayarlar. Bozulduğunda depo dolmaz ve sıcak su gelmez ya da depo sürekli taşar. Genellikle şamandıranın değiştirilmesiyle sorun giderilir."),
           ("Kışın sıcak su gelmiyor, sistem arızalı mı?", "Kış aylarında güneşlenme süresi kısaldığı için suyun daha az ısınması normaldir. Ancak güneşli günlerde de su soğuk geliyorsa sistemde arıza olabilir; kontrol için bize yazın.")]
  },
  "en": {
