@@ -140,7 +140,7 @@ GALLERY = [
 # ---------- HAKKIMIZDA ----------
 ABOUT = {
  "tr": {"title": "Hakkımızda – 1987'den Beri Pınar Isı | Antalya Günısı", "meta": "Pınar Isı Güneş Enerji Sistemleri: 1987'den beri Antalya'da babadan oğula devam eden günısı ve su arıtma aile işletmesi. Kepez Esentepe.", "h1": "Hakkımızda – 1987'den Beri Pınar Isı",
-  "body": ["Pınar Isı Güneş Enerji Sistemleri, Antalya'nın yerli esnaflarından biridir. 1987'de başlayan yolculuğumuz, babadan oğula devam eden bir aile işletmesi olarak bugün de sürüyor.",
+  "body": ["Pınar Isı Güneş Enerji Sistemleri, Antalya'nın yerli günısı (gün ısı) firmalarından biridir. 1987'de başlayan yolculuğumuz, babadan oğula devam eden bir aile işletmesi olarak bugün de sürüyor.",
            "Yıllar içinde Antalya'nın evlerinde, apartmanlarında, iş yerlerinde ve bahçeli evlerinde güneş enerjili sıcak su sistemleri kurduk; bakımlarını yaptık, arızalarını giderdik. Bu süreçte edindiğimiz tecrübe ve mesleki birikim, bugün verdiğimiz hizmetin temelini oluşturuyor.",
            "Bugün Antalya Günısı – Pınar Güneş Enerjili Sıcak Su Sistemleri markasıyla günısı satışı, montajı, bakım-onarımı, kollektör ve depo değişimi, yedek parça ve su arıtma hizmetleri veriyoruz. Dükkânımız Kepez Esentepe Mahallesi, Şehitler Caddesi No:39A adresindedir."],
   "values_h": "Nasıl çalışırız?", "values": ["Önce dinler, mümkünse fotoğraf ve videodan ön değerlendirme yaparız.", "Onarımla çözülebilecek işi gereksiz yere değiştirmeyiz.", "Fiyatı iş netleşmeden söylemez, net bilgiyle teklif veririz.", "Randevuyu WhatsApp üzerinden teyit eder, söz verdiğimiz saatte geliriz."]},
