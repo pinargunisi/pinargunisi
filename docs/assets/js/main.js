@@ -82,7 +82,8 @@
   });
 
   /* ---- WhatsApp talep formu ---- */
-  var params = new URLSearchParams(location.search);
+  // Ön seçim: #ilce=&mahalle= (tercih) veya eski ?ilce= bağlantıları
+  var params = new URLSearchParams(/ilce=/.test(location.hash) ? location.hash.slice(1) : location.search);
   document.querySelectorAll(".wa-form").forEach(initForm);
 
   function initForm(form) {

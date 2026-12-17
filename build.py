@@ -665,7 +665,7 @@ def build_pages():
         # İlçeler
         for d in DISTRICTS:
             cur = lp(lang, "dist:" + d["key"]); dn = d["name"]
-            qs = "?ilce=" + urllib.parse.quote(dn)
+            qs = "#ilce=" + urllib.parse.quote(dn)  # parça (#): Google ayrı URL olarak taramaz
             h1 = R["d_h1"].format(d=dn)
             note = f'<p class="hint">{E(R["kepez_note"])}</p>' if (d["key"] == "kepez" and lang == "tr") else ""
             body = section(f'''<div class="prose"><p>{E(R["district_intro"][d["key"]])}</p></div>
@@ -722,7 +722,7 @@ def build_pages():
         custom = NCONTENT.get(n)
         h1 = R["n_h1"].format(m=n)
         paras = ([custom] if custom else []) + [x.format(m=n) for x in R["n_generic"]]
-        qs = "?ilce=Kepez&mahalle=" + urllib.parse.quote(n)
+        qs = "#ilce=Kepez&mahalle=" + urllib.parse.quote(n)
         body = section(f'''<div class="prose">{"".join(f"<p>{E(p)}</p>" for p in paras)}</div>
 <div class="tri"><div class="tri-i">{icon("sun")}<h3>{E(R["sales"])}</h3><p>{E(SVC_BY_KEY["systems"]["tr"]["short"])}</p></div>
 <div class="tri-i">{icon("wrench")}<h3>{E(R["repair"])}</h3><p>{E(SVC_BY_KEY["maintenance"]["tr"]["short"])}</p></div>
