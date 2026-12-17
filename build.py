@@ -78,6 +78,7 @@ def wa_link(text): return f"https://wa.me/{B['whatsapp_number']}?text=" + urllib
 
 # ---------------- ikonlar ----------------
 ICONS = {
+    "mail": '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.6 7l6.4 4.2L18.4 7H5.6z"/>',
     "star": '<path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9z" fill="currentColor" stroke="none"/>',
  "phone": '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/>',
  "wa": '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>',
@@ -204,7 +205,7 @@ def business_schema(lang):
     s = B["social"]
     return {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BIZ_ID,
             "name": f'{B["brand"]} – {B["legal_name"]}', "alternateName": ["Pınar Isı", "Antalya Günısı", B["brand_sub"]],
-            "url": absu(f"{lang}/"), "telephone": B["phone_tel"], "image": [absu("assets/img/og-pinar-isi.jpg"), absu("assets/img/foto/pinar-isi-magaza-kepez-640.webp")],
+            "url": absu(f"{lang}/"), "telephone": B["phone_tel"], "email": B["email"], "image": [absu("assets/img/og-pinar-isi.jpg"), absu("assets/img/foto/pinar-isi-magaza-kepez-640.webp")],
             "logo": absu("assets/img/logo.svg"), "foundingDate": str(B["founded"]),
             "address": {"@type": "PostalAddress", "streetAddress": "Esentepe Mah. Şehitler Cad. No:39A",
                         "addressLocality": "Kepez", "addressRegion": "Antalya", "postalCode": B["address"]["postal_code"],
@@ -295,6 +296,7 @@ def footer(lang, cur):
     <p>{icon("pin")} {E(B["address"]["full"])}</p>
     <p>{icon("phone")} <a href="tel:{B["phone_tel"]}">{B["phone_display"]}</a></p>
     <p>{icon("wa")} <a href="{wa_link(u["wa_default"])}" target="_blank" rel="noopener">{B["whatsapp_display"]}</a></p>
+    <p>{icon("mail")} <a href="mailto:{B["email"]}">{B["email"]}</a></p>
     <p>{icon("clock")} {E(u["open247"])}</p>
    </address>
    <ul class="f-corp">{corp}</ul>
@@ -498,6 +500,7 @@ def contact_cards(lang, cur):
  <div class="cc">{icon("pin")}<div><h3>{E(u["address"])}</h3><p>{E(B["address"]["full"])}</p></div></div>
  <div class="cc">{icon("phone")}<div><h3>{E(u["phone"])}</h3><p><a href="tel:{B["phone_tel"]}">{B["phone_display"]}</a></p></div></div>
  <div class="cc">{icon("wa")}<div><h3>WhatsApp</h3><p><a href="{wa_link(u["wa_default"])}" target="_blank" rel="noopener">{B["whatsapp_display"]}</a></p><p class="small">{E(u["open247"])}</p></div></div>
+ <div class="cc">{icon("mail")}<div><h3>{E(u["email_corp"])}</h3><p><a href="mailto:{B["email"]}">{B["email"]}</a></p></div></div>
  <div class="cc">{icon("insta")}<div><h3>{E(u["social"])}</h3><p class="social-inline"><a href="{s["instagram"]}" target="_blank" rel="noopener">Instagram</a> · <a href="{s["facebook"]}" target="_blank" rel="noopener">Facebook</a> · <a href="{s["youtube"]}" target="_blank" rel="noopener">YouTube</a></p></div></div>
 </div>'''
 
