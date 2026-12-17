@@ -385,6 +385,9 @@ def render(page):
     ld = "".join(f'\n<script type="application/ld+json">{json.dumps(s, ensure_ascii=False, separators=(",", ":"))}</script>' for s in schemas)
     gsv = CFG.get("analytics", {}).get("google_site_verification", "")
     gsv_tag = f'\n<meta name="google-site-verification" content="{E(gsv)}">' if gsv else ""
+    msv = CFG.get("analytics", {}).get("bing_site_verification", "")
+    if msv:
+        gsv_tag += f'\n<meta name="msvalidate.01" content="{E(msv)}">'
     robots = "noindex,follow" if page["noindex"] else "index,follow,max-image-preview:large"
     og_img = absu(page["og_image"])
     css = rel(cur, "assets/css/style.css") + f"?v={ASSET_V}"
@@ -778,7 +781,7 @@ def build():
     # kök: Türkçe'ye yönlendirme
     write("index.html", f'''<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
 <title>Antalya Günısı – Pınar Isı</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="{absu("tr/")}"><meta http-equiv="refresh" content="0; url=tr/">
+<link rel="canonical" href="{absu("tr/")}"><meta http-equiv="refresh" content="0; url=tr/">{('<meta name="msvalidate.01" content="' + E(CFG.get("analytics", {}).get("bing_site_verification", "")) + '">') if CFG.get("analytics", {}).get("bing_site_verification") else ""}
 <link rel="alternate" hreflang="x-default" href="{absu("tr/")}">
 {"".join(f'<link rel="alternate" hreflang="{L}" href="{absu(L + "/")}">' for L in LANGS)}
 </head><body><p><a href="tr/">Antalya Günısı – Pınar Isı</a></p></body></html>''')
