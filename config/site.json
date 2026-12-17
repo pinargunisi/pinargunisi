@@ -313,5 +313,43 @@
     "5PaADJtEk1k"
   ],
   "_youtube_aciklama": "YouTube Shorts video kimlikleri (linkteki /shorts/ sonrasi kisim). Yeni video eklemek icin listeye ekleyin.",
-  "_site_url_aciklama": "Sitenin canli adresi. Degistirirseniz build.py calistirin."
+  "_site_url_aciklama": "Sitenin canli adresi. Degistirirseniz build.py calistirin.",
+  "youtube_video_meta": {
+    "QiW1XQfcwc0": {
+      "name": "Günısı Bakımı Nasıl Yapılır? | Performans Artırma",
+      "description": "Düzenli bakım ile günısı sisteminizin verimini artırın. Antalya genelinde bakım ve kontrol hizmeti.",
+      "uploadDate": "2026-01-12T12:57:16-08:00",
+      "duration": "PT0M4S"
+    },
+    "5GSLWvSxmMQ": {
+      "name": "Vakum Tüplü Günısı Kurulumu | Yüksek Verim Güneş Enerjisi",
+      "description": "Vakum tüplü güneş enerjisi sistemleri ile daha yüksek performans. Antalya Kepez'de montaj ve bakım hizmeti.",
+      "uploadDate": "2026-01-12T12:53:51-08:00",
+      "duration": "PT0M12S"
+    },
+    "mudWKwY8SC4": {
+      "name": "Günısı Kireç Temizliği | Verim Kaybını Önleyin",
+      "description": "Kireçlenmiş günısı depoları enerji kaybına neden olur. Kireç temizliği hizmetimizle çözüm sunuyoruz.",
+      "uploadDate": "2026-01-12T12:58:49-08:00",
+      "duration": "PT0M21S"
+    },
+    "v6Sxf0ama3A": {
+      "name": "Günısı Depo Değişimi | Antalya Kepez Usta İşçilik",
+      "description": "Eskiyen veya arızalanan günısı depolarının değişimini güvenli şekilde gerçekleştiriyoruz.",
+      "uploadDate": "2026-01-12T13:00:12-08:00",
+      "duration": "PT0M14S"
+    },
+    "UbSm7MtvNl0": {
+      "name": "Poliüretan İzolasyonlu Günısı Sistemi | Profesyonel Kurulum",
+      "description": "Isı kaybını azaltan poliüretan izolasyonlu günısı sistemlerinin satış ve montajını yapıyoruz.",
+      "uploadDate": "2026-01-12T12:52:32-08:00",
+      "duration": "PT0M20S"
+    },
+    "5PaADJtEk1k": {
+      "name": "Günısı Kollektör Değişimi | Profesyonel Servis",
+      "description": "Kollektör arızalarında hızlı ve doğru çözüm. Antalya Kepez'de yerinde servis.",
+      "uploadDate": "2026-01-12T13:01:31-08:00",
+      "duration": "PT0M12S"
+    }
+  }
 }

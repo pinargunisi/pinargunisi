@@ -218,6 +218,18 @@ def business_schema(lang):
             "sameAs": [s["instagram"], s["facebook"], s["youtube"]],
             "knowsLanguage": ["tr"]}
 
+def video_schemas():
+    """Ana sayfadaki YouTube videoları için VideoObject (Google video zengin sonuçları)."""
+    meta = CFG.get("youtube_video_meta", {}); out = []
+    for v in CFG.get("youtube_videos", []):
+        m = meta.get(v)
+        if not m: continue
+        out.append({"@context": "https://schema.org", "@type": "VideoObject", "name": m["name"], "description": m["description"],
+                    "thumbnailUrl": [f"https://i.ytimg.com/vi/{v}/hqdefault.jpg"], "uploadDate": m["uploadDate"],
+                    "duration": m["duration"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{v}",
+                    "contentUrl": f"https://www.youtube.com/shorts/{v}", "publisher": {"@id": BIZ_ID}})
+    return out
+
 def breadcrumb_schema(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": absu(p)} for i, (n, p) in enumerate(items)]}
@@ -551,7 +563,7 @@ def build_pages():
         )
         website = {"@context": "https://schema.org", "@type": "WebSite", "name": "Antalya Günısı – Pınar Isı", "url": absu(home), "inLanguage": lang, "publisher": {"@id": BIZ_ID}}
         add_page(lang=lang, path=home, key="home", group="home", nav="home", title=H["title"], meta=H["meta"], h1=H["h1"],
-                 hero=hero, body=body, schemas=[business_schema(lang), website], preset={})
+                 hero=hero, body=body, schemas=[business_schema(lang), website] + video_schemas(), preset={})
 
         # ---- HAKKIMIZDA ----
         A = ABOUT[lang]; cur = lp(lang, "about")

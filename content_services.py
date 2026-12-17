@@ -8,7 +8,7 @@ SERVICES = [
  "related": ["collectors", "tank", "maintenance"],
  "tr": {
   "name": "Güneş Enerjisi Sistemleri", "short": "Günısı sistemleri satışı, yeni sistem kurulumu ve eski sistem yenileme.",
-  "title": "Güneş Enerjisi Su Isıtma Sistemleri Antalya | Günısı Kurulumu – Pınar Isı",
+  "title": "Güneş Enerjisi Sistemleri Antalya – Günısı Kurulumu | Pınar Isı",
   "meta": "Antalya'da 1987'den beri günısı satışı ve kurulumu: açık devre, krom kapalı devre, poliüretan izolasyonlu ve vakum tüplü sistemler. WhatsApp'tan teklif alın.",
   "h1": "Antalya Güneş Enerjisi Su Isıtma Sistemleri ve Günısı Kurulumu",
   "intro": ["Güneşli gün sayısı yüksek olan Antalya'da güneş enerjili sıcak su sistemi, evlerin ve iş yerlerinin sıcak su ihtiyacını karşılamanın en yaygın yollarından biridir; halk arasında günısı ya da güneş enerjisi su ısıtma sistemi olarak bilinir. Pınar Isı olarak 1987'den bu yana Antalya'da günısı sistemlerinin satışını, montajını ve yenilemesini yapıyoruz.",
@@ -123,7 +123,7 @@ SERVICES = [
  "related": ["systems", "collectors", "plumbing"],
  "tr": {
   "name": "Sıcak Su Deposu ve Tank Sistemleri", "short": "Depo satışı, depo değişimi, krom ve izolasyonlu depolar, montaj.",
-  "title": "Günısı Deposu ve Sıcak Su Kazanı Antalya – Satış, Değişim | Pınar Isı",
+  "title": "Günısı Deposu ve Sıcak Su Kazanı Antalya | Pınar Isı",
   "meta": "Antalya'da güneş enerjisi deposu satışı ve değişimi: krom depo, izolasyonlu depo, depo montajı, tank ve bağlantı ekipmanları. WhatsApp'tan fiyat teklifi isteyin.",
   "h1": "Antalya Günısı Deposu (Sıcak Su Kazanı) Satışı ve Değişimi",
   "intro": ["Depo (halk arasında günısı kazanı ya da sıcak su kazanı da denir), kollektörlerde ısınan suyu saklayan ve evinize ulaştıran parçadır. Paslanan, delinen, su kaçıran ya da izolasyonu bozulan depolar hem su kaybına hem de suyun çabuk soğumasına neden olur.",
@@ -181,8 +181,8 @@ SERVICES = [
  "related": ["parts", "collectors", "tank"],
  "tr": {
   "name": "Günısı Bakım ve Onarım", "short": "Arıza tespiti, su kaçağı, şamandıra, kireç temizliği ve kaçak testi.",
-  "title": "Antalya Günısı ve Güneş Enerjisi Tamiri, Bakım Servisi – Pınar Isı",
-  "meta": "Antalya günısı tamircisi: güneş enerjisi tamiri ve bakımı, arıza tespiti, su kaçağı giderme, şamandıra değişimi, kireç temizliği, izolasyon ve kaçak testi. WhatsApp'tan servis isteyin.",
+  "title": "Antalya Günısı Tamiri ve Bakım Servisi – Pınar Isı",
+  "meta": "Antalya günısı tamircisi: güneş enerjisi tamiri ve bakımı, arıza tespiti, su kaçağı giderme, şamandıra değişimi, kireç temizliği, izolasyon ve kaçak testi.",
   "h1": "Antalya Günısı ve Güneş Enerjisi Tamiri, Bakım ve Onarım Servisi",
   "intro": ["Su gelmemesi, suyun ılık gelmesi, depodan ya da çatıdan su damlaması, sürekli taşan şamandıra… Bunlar güneş enerjili sistemlerde en sık karşılaştığımız arızalardır. Çoğu, doğru tespit edildiğinde parça değişimi veya küçük bir müdahaleyle çözülür.",
             "Kireçli suyun yoğun olduğu Antalya'da düzenli bakım ve kireç temizliği, sistemin ömrünü ve sıcak su performansını korumaya yardımcı olur. Servis randevusu için arızayı WhatsApp'tan fotoğraf veya videoyla anlatabilirsiniz."],
@@ -197,7 +197,7 @@ SERVICES = [
  "en": {
   "name": "Maintenance & Repair", "short": "Fault finding, leaks, float valves, descaling and leak testing.",
   "title": "Solar Water Heater Repair & Maintenance in Antalya – Pınar Isı",
-  "meta": "Solar water heater repair and maintenance in Antalya: fault finding, leak repair, float valve replacement, descaling, insulation and leak testing. Request service on WhatsApp.",
+  "meta": "Solar water heater repair and maintenance in Antalya: fault finding, leak repair, float valve replacement, descaling, insulation and leak testing.",
   "h1": "Solar Water Heater Repair and Maintenance in Antalya",
   "intro": ["No water, lukewarm water, dripping from the tank or roof, an overflowing float – these are the most common faults we see. Most are solved by replacing a part or a small repair once correctly diagnosed.",
             "Antalya's water is often hard, so regular maintenance and descaling help protect your system's life and hot water performance. Describe the fault with a photo or video on WhatsApp to book a visit."],
@@ -223,7 +223,7 @@ SERVICES = [
  "de": {
   "name": "Wartung & Reparatur", "short": "Fehlersuche, Lecks, Schwimmerventil, Entkalkung und Dichtheitsprüfung.",
   "title": "Reparatur & Wartung von Solaranlagen in Antalya – Pınar Isı",
-  "meta": "Reparatur und Wartung solarer Warmwasseranlagen in Antalya: Fehlersuche, Lecks, Schwimmerventil, Entkalkung, Isolierung, Dichtheitsprüfung. Service per WhatsApp anfragen.",
+  "meta": "Reparatur und Wartung solarer Warmwasseranlagen in Antalya: Fehlersuche, Lecks, Schwimmerventil, Entkalkung, Isolierung, Dichtheitsprüfung.",
   "h1": "Reparatur und Wartung von Solaranlagen in Antalya",
   "intro": ["Kein Wasser, nur lauwarmes Wasser, Tropfen am Speicher oder Dach, ein überlaufender Schwimmer – das sind die häufigsten Defekte. Die meisten lassen sich nach richtiger Diagnose mit einem Ersatzteil oder einer kleinen Reparatur beheben.",
             "Das Wasser in Antalya ist oft kalkhaltig; regelmäßige Wartung und Entkalkung helfen, Lebensdauer und Leistung zu erhalten. Beschreiben Sie den Defekt mit Foto oder Video per WhatsApp."],
@@ -277,7 +277,7 @@ SERVICES = [
  "de": {
   "name": "Ersatzteile", "short": "Kollektoren, Paneele, Schwimmer, Speicher, Rohre, Fittings und Isolierung.",
   "title": "Ersatzteile für Solaranlagen in Antalya – Pınar Isı",
-  "meta": "Ersatzteile für solare Warmwasseranlagen in Antalya: Kollektoren, Paneele, Schwimmerventile, Speicher, Fittings, Rohre und Isolierung. Per WhatsApp mit Foto anfragen.",
+  "meta": "Ersatzteile für solare Warmwasseranlagen in Antalya: Kollektoren, Paneele, Schwimmerventile, Speicher, Fittings, Rohre und Isolierung.",
   "h1": "Ersatzteile für Solaranlagen in Antalya",
   "intro": ["Das richtige Ersatzteil ist die Grundlage einer dauerhaften Reparatur. Wir liefern Kollektoren, Schwimmerventile, Speicher, Fittings, Rohre und Isoliermaterial.",
             "Senden Sie ein Foto des Teils, des Typenschilds oder der Maße per WhatsApp – wir prüfen Kompatibilität und Verfügbarkeit und bauen es auf Wunsch ein."],
@@ -293,7 +293,7 @@ SERVICES = [
  "related": ["maintenance", "plumbing", "systems"],
  "tr": {
   "name": "Su Arıtma Sistemleri", "short": "Su arıtma cihazı satışı, kurulumu, filtre değişimi ve periyodik bakım.",
-  "title": "Antalya Su Arıtma Servisi – Cihaz Kurulumu, Filtre Değişimi | Pınar Isı",
+  "title": "Antalya Su Arıtma – Kurulum ve Filtre Değişimi | Pınar Isı",
   "meta": "Antalya ve Kepez'de su arıtma cihazı satışı, kurulumu, filtre değişimi, periyodik filtre bakımı, arıza tespiti ve yedek filtre temini. WhatsApp'tan randevu alın.",
   "h1": "Antalya Su Arıtma: Cihaz Satışı, Kurulum, Servis ve Filtre Değişimi",
   "intro": ["Pınar Isı, güneş enerjisi sistemlerinin yanında su arıtma cihazlarının satışı, kurulumu ve bakımında da hizmet verir. Mutfak tezgâh altına takılan ev tipi su arıtma cihazlarının montajını yapıyor, filtrelerini zamanında değiştiriyoruz.",

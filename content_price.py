@@ -5,8 +5,8 @@ müşteriyi fotoğraf göndererek net fiyat almaya yönlendirir."""
 
 PRICE = {
 "tr": {
-  "title": "Günısı ve Güneş Enerjisi Fiyatları Antalya – Neler Belirler? | Pınar Isı",
-  "meta": "Antalya günısı ve güneş enerjisi fiyatları: fiyat depo litresine, sistem tipine, kollektör sayısına ve çatıya göre değişir. Fotoğraf gönderin, sisteminize göre net fiyat verelim.",
+  "title": "Günısı Fiyatları Antalya – Fiyatı Neler Belirler? | Pınar Isı",
+  "meta": "Antalya günısı ve güneş enerjisi fiyatları: fiyat depo litresine, sistem tipine, kollektör sayısına ve çatıya göre değişir. Fotoğraf gönderin, net fiyat verelim.",
   "h1": "Günısı ve Güneş Enerjisi Fiyatları: Fiyatı Neler Belirler?",
   "lead": "Her ev ve her çatı farklı. Doğru fiyatı, sisteminizi görerek veriyoruz.",
   "intro": [
@@ -41,7 +41,7 @@ PRICE = {
   "footer_label": "Günısı Fiyatları",
 },
 "en": {
-  "title": "Solar Water Heater Prices in Antalya – What Affects the Price? | Pınar Isı",
+  "title": "Solar Water Heater Prices in Antalya | Pınar Isı",
   "meta": "In Antalya, the price of a solar water heater depends on tank size, system type, number of collectors and the roof. Send a photo and we will give you an exact quote.",
   "h1": "Solar Water Heater Prices: What Affects the Price?",
   "lead": "Every home and every roof is different. We quote after seeing your system.",
@@ -77,7 +77,7 @@ PRICE = {
   "footer_label": "Prices",
 },
 "ru": {
-  "title": "Цены на солнечные водонагреватели в Анталье – от чего зависит цена? | Pınar Isı",
+  "title": "Цены на солнечные водонагреватели в Анталии | Pınar Isı",
   "meta": "Цена солнечного водонагревателя в Анталье зависит от объёма бака, типа системы, числа коллекторов и крыши. Пришлите фото – назовём точную цену.",
   "h1": "Цены на солнечные водонагреватели: от чего зависит цена?",
   "lead": "Каждый дом и каждая крыша разные. Мы называем цену, увидев вашу систему.",
@@ -113,8 +113,8 @@ PRICE = {
   "footer_label": "Цены",
 },
 "de": {
-  "title": "Solaranlage Preise in Antalya – Wovon hängt der Preis ab? | Pınar Isı",
-  "meta": "Der Preis einer Solaranlage für Warmwasser in Antalya hängt von Speichergröße, Systemart, Kollektoren und Dach ab. Senden Sie ein Foto – wir nennen Ihnen den genauen Preis.",
+  "title": "Solaranlage Preise in Antalya | Pınar Isı",
+  "meta": "Der Preis einer Solaranlage für Warmwasser in Antalya hängt von Speichergröße, Systemart, Kollektoren und Dach ab. Foto senden – wir nennen den Preis.",
   "h1": "Solaranlage Preise: Wovon hängt der Preis ab?",
   "lead": "Jedes Haus und jedes Dach ist anders. Wir nennen den Preis, nachdem wir Ihre Anlage gesehen haben.",
   "intro": [
