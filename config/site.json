@@ -352,5 +352,9 @@
       "uploadDate": "2026-01-12T13:01:31-08:00",
       "duration": "PT0M12S"
     }
+  },
+  "seasonal_banner": {
+    "_aciklama": "Yılbaşı şeridi: 'until' tarihinden (dahil değil) itibaren tarayıcıda kendiliğinden gizlenir; build de bu tarihten sonra şeridi hiç üretmez.",
+    "until": "2027-01-07"
   }
 }

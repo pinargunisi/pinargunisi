@@ -358,3 +358,26 @@ address .ic{color:var(--sun);margin-top:4px}
 .price-link{font-weight:600;white-space:nowrap}
 
 .shop-photo{margin:1.5rem auto 0;max-width:640px}.shop-photo img{width:100%;height:auto;border-radius:14px;display:block}.shop-photo figcaption{font-size:.9rem;color:var(--muted,#555);margin-top:.4rem;text-align:center}
+
+/* ---- Yılbaşı şeridi (geçici, 7 Ocak 2027'de kendiliğinden kalkar) ---- */
+.xmas{position:relative;overflow:hidden;background:radial-gradient(120% 180% at 50% -40%,#1d3f73 0%,#0b2545 55%,#071a33 100%);color:#fff;font-size:.92rem;border-bottom:1px solid rgba(245,196,81,.35)}
+.xmas-in{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding-top:6px;padding-bottom:6px;text-align:center}
+.xmas-in p{margin:0;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.xmas-in span{color:#e6edf7}
+.xm-gold{font-weight:800;letter-spacing:.02em;background:linear-gradient(100deg,#c99a2e 0%,#f5c451 30%,#fff3c4 45%,#f5c451 60%,#c99a2e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:xm-shine 4.5s linear infinite}
+@keyframes xm-shine{from{background-position:120% 0}to{background-position:-100% 0}}
+.xm-tree{flex:none}.xm-star{transform-origin:14px 4px;animation:xm-pulse 2s ease-in-out infinite}
+@keyframes xm-pulse{50%{transform:scale(1.25);opacity:.75}}
+.xm-l{animation:xm-tw 1.6s ease-in-out infinite}.xm-l.d2{animation-delay:.5s}.xm-l.d3{animation-delay:1s}
+@keyframes xm-tw{50%{opacity:.2}}
+.xmas-x{position:absolute;right:12px;top:50%;margin-top:-17px;width:34px;height:34px;border:1px solid rgba(245,196,81,.45);border-radius:50%;background:rgba(255,255,255,.06);color:#f5c451;font-size:1.25rem;line-height:1;cursor:pointer;transition:background .15s}
+.xmas-x:hover{background:rgba(245,196,81,.18)}
+.xm-snow{position:absolute;inset:0;z-index:0;pointer-events:none}
+.xm-snow i{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.75;animation-name:xm-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes xm-fall{0%{transform:translate(0,0)}50%{transform:translate(6px,35px)}100%{transform:translate(-4px,75px);opacity:0}}
+.xm-fly{position:absolute;inset:0;z-index:1;pointer-events:none}
+.xm-sleigh{position:absolute;left:0;top:6px;opacity:.55;will-change:transform;animation:xm-cross 18s linear 1.2s infinite}
+@keyframes xm-cross{0%{transform:translate(-170px,12px) rotate(-4deg)}25%{transform:translate(25vw,-2px) rotate(-1deg)}50%{transform:translate(50vw,4px) rotate(2deg)}70%{transform:translate(calc(100vw + 20px),-6px) rotate(-3deg)}100%{transform:translate(calc(100vw + 20px),-6px)}}
+.xm-trail circle{animation:xm-tw .9s ease-in-out infinite}.xm-trail circle:nth-child(2){animation-delay:.3s}.xm-trail circle:nth-child(3){animation-delay:.6s}
+@media (max-width:640px){.xmas{font-size:.84rem}.xmas-in{min-height:58px;padding-right:44px;padding-left:12px;gap:8px}.xmas-in span{display:block}.xm-sleigh{width:110px;height:28px;top:4px}}
+@media print{.xmas{display:none!important}}

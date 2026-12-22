@@ -247,6 +247,50 @@ def add_page(**kw):
         GROUPS.setdefault(kw["group"], {})[kw["lang"]] = kw["path"]
 
 # ---------------- ortak parçalar ----------------
+# ---------------- yılbaşı şeridi ----------------
+SEASON_TXT = {
+    "tr": ("Mutlu Yıllar 2027!", "Yeni yılda da 7/24 hizmetinizdeyiz.", "Kapat"),
+    "en": ("Merry Christmas & Happy New Year 2027!", "We're here for you 24/7.", "Close"),
+    "ru": ("С Рождеством и Новым 2027 годом!", "Мы на связи 24/7.", "Закрыть"),
+    "de": ("Frohe Weihnachten & ein gutes neues Jahr 2027!", "Wir sind 24/7 für Sie da.", "Schließen"),
+}
+SEASON_SVG_TREE = ('<svg class="xm-tree" viewBox="0 0 28 36" width="22" height="28" aria-hidden="true" focusable="false">'
+    '<path d="M14 5 6 16h4l-6 8h5l-6 8h22l-6-8h5l-6-8h4z" fill="none" stroke="#f5c451" stroke-width="1.4" stroke-linejoin="round"/>'
+    '<path class="xm-star" d="m14 0 1.3 2.8 3 .3-2.3 2 .7 3L14 6.6l-2.7 1.5.7-3-2.3-2 3-.3z" fill="#f5c451"/>'
+    '<circle class="xm-l" cx="12" cy="14" r="1.2" fill="#fff"/><circle class="xm-l d2" cx="16.5" cy="20" r="1.2" fill="#f5c451"/>'
+    '<circle class="xm-l d3" cx="10" cy="26" r="1.2" fill="#fff"/><circle class="xm-l" cx="18" cy="28" r="1.2" fill="#f5c451"/></svg>')
+
+def _deer(x, y):
+    return (f'<g transform="translate({x} {y})"><path d="M4 18C8 14 18 13 26 14L30 9C31 7 34 6 36 7L38 8 36 10 33 11 31 16C30 19 28 20 26 20L34 24 33 26 24 21C20 22 15 22 12 21L4 26 2 25 9 20C6 20 4 19 4 18Z"/>'
+            f'<path d="M33 7 31 2M32 4 29 3M34 6 36 1M35 3 38 2" stroke="#f5c451" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>')
+SEASON_SVG_SLEIGH = ('<svg class="xm-sleigh" viewBox="0 0 200 50" width="150" height="38" aria-hidden="true" focusable="false"><g fill="#f5c451">'
+    + _deer(0, 14) + _deer(36, 10) + _deer(72, 6) +
+    '<path d="M108 13Q118 16 124 24" stroke="#f5c451" stroke-width=".9" fill="none"/>'
+    '<path d="M122 24h46c4 0 6 4 4 8l-4 4h-40c-4 0-6-4-6-8z"/><path d="M118 41h58c6 0 8-4 6-8" stroke="#f5c451" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    '<path d="M144 15h14v10h-14z"/><circle cx="151" cy="11" r="4"/><path d="M146 9q5-9 11-1z"/><circle cx="159" cy="6" r="1.3"/>'
+    '<circle cx="164" cy="19" r="6"/></g>'
+    '<g class="xm-trail" fill="#fff"><circle cx="186" cy="30" r="1.2"/><circle cx="194" cy="26" r=".9"/><circle cx="190" cy="36" r=".8"/></g></svg>')
+SEASON_SNOW = "".join(f'<i style="left:{l}%;animation-delay:{d}s;animation-duration:{t}s;width:{w}px;height:{w}px"></i>'
+    for l, d, t, w in [(3,0,7,3),(9,2.5,9,2),(15,1,8,4),(22,4,10,2),(28,0.5,7.5,3),(35,3,9,2),(41,1.8,8,3),(48,5,10,2),
+                       (54,0.8,7,4),(61,2.2,9.5,2),(67,4.4,8,3),(73,1.2,10,2),(80,3.6,7.5,3),(86,0.3,9,2),(92,2.8,8,4),(97,5.2,9,2)])
+
+def season_banner(lang):
+    sb = CFG.get("seasonal_banner") or {}
+    until = sb.get("until")
+    if not until or datetime.date.today().isoformat() >= until:
+        return ""
+    t1, t2, close = SEASON_TXT[lang]
+    # Şerit sunucudan görünür gelir; hemen ardındaki küçük betik tarih geçtiyse veya ziyaretçi kapattıysa
+    # boyamadan önce kaldırır (yerleşim kayması olmaz).
+    return (f'<div class="xmas" id="xmas" role="region" aria-label="{E(t1)}">'
+            f'<div class="xm-snow" aria-hidden="true">{SEASON_SNOW}</div><div class="xm-fly" aria-hidden="true">{SEASON_SVG_SLEIGH}</div>'
+            f'<div class="wrap xmas-in">{SEASON_SVG_TREE}<p><strong class="xm-gold">{E(t1)}</strong> <span>{E(t2)}</span></p>'
+            f'<button type="button" class="xmas-x" aria-label="{E(close)}">&times;</button></div></div>'
+            f'<script>(function(){{var b=document.getElementById("xmas");var k="pi_xmas_off";var off=false;'
+            f'try{{off=sessionStorage.getItem(k)==="1"}}catch(e){{}}'
+            f'if(off||new Date()>=new Date("{until}T00:00:00+03:00")){{b.remove();return}}'
+            f'b.querySelector(".xmas-x").addEventListener("click",function(){{try{{sessionStorage.setItem(k,"1")}}catch(e){{}}b.remove()}})}})();</script>')
+
 def header(lang, cur, page):
     u = UI[lang]; navkey = page.get("nav")
     alt_links = []
@@ -263,7 +307,7 @@ def header(lang, cur, page):
         nav.append(f'<li><a href="{rel(cur, target)}"{cur_attr}>{E(label)}</a></li>')
     req = rel(cur, lp(lang, "request"))
     return f'''<a class="skip" href="#main">{E(u["skip"])}</a>
-<div class="topbar"><div class="wrap topbar-in">
+{season_banner(lang)}<div class="topbar"><div class="wrap topbar-in">
  <a class="tb-item" href="tel:{B["phone_tel"]}">{icon("phone")} <span>{B["phone_display"]}</span></a>
  <a class="tb-item hide-sm" href="{wa_link(u["wa_default"])}" target="_blank" rel="noopener">{icon("wa")} <span>{E(u["whatsapp"])}: {B["whatsapp_display"]}</span></a>
  <span class="tb-item hide-sm">{icon("sun")} {E(u["since"])}</span>
