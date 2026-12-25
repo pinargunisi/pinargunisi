@@ -1,0 +1,65 @@
+# Siteye yapılan her değişiklikten sonra, değişen sayfaları IndexNow ile
+# Bing'e (ve IndexNow'u kullanan Yandex gibi diğer arama motorlarına) bildirir.
+name: IndexNow bildirimi
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Site haritasındaki tüm sayfaları gönder"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: GitHub Pages yayınının bitmesini bekle
+        run: sleep 90
+      - name: Değişen sayfaları IndexNow'a gönder
+        env:
+          SEND_ALL: ${{ github.event.inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          cfg = json.load(open("config/site.json"))
+          key = cfg["analytics"]["indexnow_key"]
+          site = cfg.get("site_url", "https://pinargunisi.com").rstrip("/")
+          host = site.split("://", 1)[1]
+          sitemap = open("docs/sitemap.xml", encoding="utf-8").read()
+          indexed = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
+          if os.environ.get("SEND_ALL") == "true":
+              urls = sorted(indexed)
+          else:
+              out = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD", "--", "docs"],
+                                   capture_output=True, text=True).stdout.split()
+              urls = []
+              for f in out:
+                  if not f.endswith(".html"):
+                      continue
+                  path = f[len("docs/"):]
+                  path = path[:-len("index.html")] if path.endswith("index.html") else path
+                  u = f"{site}/{path}"
+                  if u in indexed:
+                      urls.append(u)
+          if not urls:
+              print("Bildirilecek dizine açık sayfa değişikliği yok.")
+              raise SystemExit(0)
+          body = json.dumps({"host": host, "key": key,
+                             "keyLocation": f"{site}/{key}.txt",
+                             "urlList": urls[:10000]}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("IndexNow yanıtı:", r.status, "-", len(urls), "adres gönderildi")
+          except urllib.error.HTTPError as e:
+              print("IndexNow hatası:", e.code, e.read()[:300])
+              raise SystemExit(1)
+          PY

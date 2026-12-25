@@ -853,6 +853,9 @@ def build():
     host = urllib.parse.urlparse(SITE).netloc
     # Yandex Webmaster site doğrulama dosyası
     write("yandex_01cd31670c5e4727.html", '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n</head>\n<body>Verification: 01cd31670c5e4727</body>\n</html>\n')
+    ink = CFG.get("analytics", {}).get("indexnow_key")
+    if ink:   # IndexNow anahtar dosyası (Bing/Yandex'e değişen sayfaları bildirmek için)
+        write(f"{ink}.txt", ink)
     if not host.endswith("github.io"):   # yalnızca özel alan adında CNAME yaz
         write("CNAME", host + "\n")
     write(".nojekyll", "")
