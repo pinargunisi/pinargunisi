@@ -825,10 +825,11 @@ def build():
     # kök: Türkçe'ye yönlendirme
     write("index.html", f'''<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
 <title>Antalya Günısı – Pınar Isı</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Antalya Günısı – Pınar Isı: 1987'den beri Antalya'da günısı satışı, montajı, tamiri ve su arıtma. Türkçe, English, Русский, Deutsch.">
 <link rel="canonical" href="{absu("tr/")}"><meta http-equiv="refresh" content="0; url=tr/">{('<meta name="msvalidate.01" content="' + E(CFG.get("analytics", {}).get("bing_site_verification", "")) + '">') if CFG.get("analytics", {}).get("bing_site_verification") else ""}
 <link rel="alternate" hreflang="x-default" href="{absu("tr/")}">
 {"".join(f'<link rel="alternate" hreflang="{L}" href="{absu(L + "/")}">' for L in LANGS)}
-</head><body><p><a href="tr/">Antalya Günısı – Pınar Isı</a></p></body></html>''')
+</head><body><h1>Antalya Günısı – Pınar Isı</h1><p><a href="tr/" hreflang="tr">Türkçe</a> · <a href="en/" hreflang="en">English</a> · <a href="ru/" hreflang="ru">Русский</a> · <a href="de/" hreflang="de">Deutsch</a></p></body></html>''')
     # 404 (GitHub Pages kökteki 404.html'i kullanır; bağlantılar köke göre mutlak)
     blocks = "".join(f'<section lang="{L}"><h2>{E(UI[L]["notfound_title"])}</h2><p>{E(UI[L]["notfound_text"])}</p><p><a class="btn" href="{BASE}/{L}/">{E(UI[L]["notfound_home"])}</a></p></section>' for L in LANGS)
     write("404.html", f'''<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
